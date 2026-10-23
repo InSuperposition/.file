@@ -24,8 +24,8 @@ brew "adrs"
 brew "sqlite"
 # Reactive CLI that generates commit messages for Git and Jujutsu with AI
 brew "aicommit2"
-# AI pair programming in your terminal
-brew "aider"
+# GPU monitoring tool for NVIDIA/Jetson/Apple Silicon/Tenstorrent
+brew "all-smi"
 # Apple Intelligence from the command-line, with OpenAi-compatible API server
 brew "apfel"
 # Build OCI images from APK packages directly without Dockerfile
@@ -34,8 +34,6 @@ brew "apko"
 brew "asccli"
 # Sync server for atuin - Improved shell history for zsh, bash, fish and nushell
 brew "atuin-server"
-# Generate waveform data and render waveform images from audio files
-brew "audiowaveform"
 # Markdown‑native Task Manager & Kanban visualizer for any Git repository
 brew "backlog-md"
 # CLI to audit posture and evaluate compromise blast radius
@@ -44,10 +42,6 @@ brew "bagel"
 brew "bbrew"
 # Compiler infrastructure and toolchain library for WebAssembly
 brew "binaryen"
-# Toolchain of the web
-brew "biome"
-# Open source, extensible AI agent that goes beyond code suggestions
-brew "block-goose-cli"
 # Terminal EPUB Book Reader
 brew "bookokrat"
 # CLI tool for datetime arithmetic, parsing, formatting and more
@@ -56,32 +50,16 @@ brew "bttf"
 brew "bunster"
 # Powerful, enterprise-ready, open source web server with automatic HTTPS
 brew "caddy"
-# SDL2 compatibility layer that uses SDL3 behind the scenes
-brew "sdl2-compat"
-# Play, record, convert, and stream select audio and video codecs
-brew "ffmpeg"
-# Tool for extracting closed captions from video files
-brew "ccextractor"
-# CLI tool for configuring and monitoring Claude Code
-brew "claude-code-templates"
 # Copy files from your terminal that actually paste into GUI apps
 brew "clippy"
 # Home for the Cluster Management API work, a subproject of sig-cluster-lifecycle
 brew "clusterctl"
 # See where your AI coding tokens go - by task, tool, model, and project
 brew "codeburn"
-# Create and run Linux containers using lightweight virtual machines
-brew "container"
-# Test and validate container requirements against versioned manifests
-brew "container-canary"
-# Dev envs for coding agents. Run multiple agents safely with your stack
-brew "container-use"
 # Up-to-date code documentation for LLMs and AI code editors
 brew "context7-mcp"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
-# Container Signing
-brew "cosign"
 # Tool for interacting with remote images and registries
 brew "crane"
 # Manage AI coding skills and documentation context
@@ -94,12 +72,8 @@ brew "curl"
 brew "cyme"
 # Tool for visualizing dependencies between files and enforcing dependency rules
 brew "dep-tree"
-# Harden package manager configs against supply chain attacks
-brew "depsguard"
 # TUI system monitor for Apple Silicon
 brew "devcockpit"
-# Load/unload environment variables based on $PWD
-brew "direnv"
 # Cross-platform disk diagnostics TUI
 brew "diskwatch"
 # Tool for exploring each layer in a docker image
@@ -118,8 +92,6 @@ brew "dust"
 brew "duti"
 # Simple command-line tool for creating clusters on Amazon EKS
 brew "eksctl"
-# Modern, maintained replacement for ls
-brew "eza"
 # Free, open-source local AWS cloud emulator for integration testing
 brew "fakecloud"
 # Efficient Duplicate File Finder
@@ -128,10 +100,6 @@ brew "fclones"
 brew "fd"
 # Detect license usage restrictions in your project
 brew "feluda"
-# FFmpeg automation layer
-brew "ffmate"
-# Multipurpose automation tool for content
-brew "flexget"
 # S3 object store so reliable you can run it outside datacenters
 brew "garage"
 # GNU debugger
@@ -156,12 +124,6 @@ brew "gitsign"
 brew "gnhf"
 # GNU version of the tar archiving utility
 brew "gnu-tar"
-# Library for loading images as SDL surfaces and textures
-brew "sdl2_image"
-# Version Control Visualization Tool
-brew "gource"
-# Graph visualization software from AT&T and Bell Labs
-brew "graphviz"
 # Like cURL, but for gRPC
 brew "grpcurl"
 # Grammar Checker for Developers
@@ -184,12 +146,6 @@ brew "humanbound"
 brew "igrep"
 # Like IntelliSense, but for shells
 brew "intelli-shell"
-# Install and debug iPhone apps from the command-line
-brew "ios-deploy"
-# Check the internet as fast as possible
-brew "is-fast"
-# Git-compatible distributed version control system
-brew "jj"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # Handy way to save and run project-specific commands
@@ -212,8 +168,6 @@ brew "ktea"
 brew "kubeconform"
 # Bulk port forwarding Kubernetes services for local development
 brew "kubefwd"
-# Kubernetes command-line interface
-brew "kubernetes-cli"
 # Offers a Cloud-Native Dev Environment that connects to your K8s cluster network
 brew "kubevpn"
 # Template-free customization of Kubernetes YAML manifests
@@ -222,38 +176,22 @@ brew "kustomize"
 brew "kwok"
 # Apache Iceberg REST Catalog
 brew "lakekeeper"
-# Simple terminal UI for git commands
-brew "lazygit"
 # Graphical front-end for GCC's coverage testing tool (gcov)
 brew "lcov"
 # Text-mode disk usage visualization utility
 brew "leaves"
-# Build tool for Clojure
-brew "leiningen"
 # Pager program similar to more
 brew "less"
 # Terminal user interface for navigating and managing Kubernetes clusters
 brew "lfk"
 # Library to communicate with iOS devices natively
 brew "libimobiledevice"
-# Fast, distributed, high performance gradient boosting framework
-brew "lightgbm"
 # Find what models run on your hardware
 brew "llmfit"
-# Clone of ls with colorful output, file type icons, and more
-brew "lsd"
 # Fast, minimalist directory tree viewer
 brew "lstr"
-# Fast Markdown linter written in Rust
-brew "mado"
-# Fast and accurate AI powered file content types detection
-brew "magika"
-# Fast, flexible, config-based cli for linting Markdown/CommonMark files
-brew "markdownlint-cli2"
 # Mac App Store command-line interface
 brew "mas"
-# Java-based project management
-brew "maven"
 # Terminal image, video, directory, and Markdown viewer
 brew "mcat"
 # Visual testing tool for MCP servers
@@ -266,24 +204,16 @@ brew "mcp-server-kubernetes"
 brew "mcpsnoop"
 # TUI for tracking home projects, maintenance schedules, appliances and quotes
 brew "micasa"
-# Minify and secure Docker images
-brew "mintoolkit"
 # Simple tool to make locally trusted development certificates
 brew "mkcert"
 # Tool for smooth Git handover in mob programming sessions
 brew "mob"
 # Deep clean and optimize your Mac
 brew "mole"
-# Downloads course content fast from Moodle (e.g., lecture PDFs)
-brew "moodle-dl"
 # Nice to use pager for humans
 brew "moor"
 # Remote terminal application
 brew "mosh"
-# Archive a lifetime of email and chat with offline search and analytics
-brew "msgvault"
-# Ambitious Vim-fork focused on extensibility and agility
-brew "neovim"
 # Network scanner with features like WiFi scanning, packetdump and more
 brew "netscanner"
 # Network troubleshooting TUI
@@ -296,14 +226,10 @@ brew "nss"
 brew "nullclaw"
 # Management console for the Null ecosystem
 brew "nullhub"
-# Modern shell for the GitHub era
-brew "nushell"
 # Create, run, and share large language models (LLMs)
 brew "ollama"
 # AI-powered code review tool with deterministic pipelines and an LLM agent
 brew "open-code-review"
-# Provides a software solution to manage, store, and distribute sensitive data
-brew "openbao"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # AI coding agent, built for the terminal
@@ -312,16 +238,8 @@ brew "opencode"
 brew "opendoor"
 # Universal skills loader for AI coding agents
 brew "openskills"
-# Swiss-army knife of markup format conversion
-brew "pandoc"
 # Peek inside Parquet files right from your terminal
 brew "parqeye"
-# QR Code generation
-brew "qrencode"
-# Password manager
-brew "pass"
-# Git credential helper interfacing with pass
-brew "pass-git-helper"
 # PDF files password cracker
 brew "pdfcrack"
 # Open-source vector similarity search for Postgres
@@ -332,24 +250,16 @@ brew "phantom"
 brew "pkgconf"
 # CLI for Playwright: record/generate code, inspect selectors, take screenshots
 brew "playwright-cli"
-# Fast, disk space efficient package manager
-brew "pnpm"
-# PDF rendering library (based on the xpdf-3.0 code base)
-brew "poppler"
-# App artifacts, tools, configs, and logic packaged as distributable installer
-brew "porter"
 # Convert bitmaps to vector graphics
 brew "potrace"
+# QR Code generation
+brew "qrencode"
 # AI-powered command-line workflow tool for developers
 brew "qwen-code"
 # Sovereign code forge built on Git
 brew "radicle"
 # Multi-agent orchestration framework for autonomous AI task completion
 brew "ralph-orchestrator"
-# Fast local AI engine for Apple Silicon with an OpenAI-compatible API
-brew "rapid-mlx"
-# Reattach process (e.g., tmux) to background
-brew "reattach-to-user-namespace"
 # Retry a command with exponential backoff and jitter
 brew "recur"
 # Terminal client for .http/.rest files with HTTP, GraphQL, and gRPC support
@@ -358,96 +268,42 @@ brew "resterm"
 brew "rlwrap"
 # Extremely fast tool to remove dupes and other lint from your filesystem
 brew "rmlint"
-# Filesystem cleaning tool
-brew "rmrfrs"
-# CLI proxy to minimize LLM token consumption
-brew "rtk"
-# Universal multi-language runner and smart REPL
-brew "run-kit"
-# Sample multi-channel audio mixer library
-brew "sdl2_mixer"
-# Declarative secrets management tool
-brew "secretspec"
 # Semantic version control CLI with entity-level diffs and blame
 brew "sem-cli"
-# Static analysis and lint tool, for (ba)sh scripts
-brew "shellcheck"
-# Autoformat shell script source code
-brew "shfmt"
 # Small local inference server with OpenAI-compatible GGUF endpoints
 brew "shimmy"
-# AI-powered natural language end-to-end testing framework
-brew "shortest"
 # Sync skills across AI CLI tools
 brew "skillshare"
-# Security scanner for AI agent skills
-brew "skillspector"
-# S/MIME signing utility for use with Git
-brew "smimesign"
 # Cross-platform application to monitor your network traffic
 brew "sniffnet"
 # Prettier way to inspect network connections
 brew "snitch"
-# Run a command at a particular time
-brew "snooze"
+# Kubernetes TUI, reimagined in Rust
+brew "sofka"
 # Human-friendly alternative to netstat for socket and port monitoring
 brew "somo"
-# SOund eXchange: universal sound sample translator
-brew "sox"
-# Toolkit to help you get started with Spec-Driven Development
-brew "specify"
-# SQLite extension providing 256-bit AES encryption
-brew "sqlcipher"
 # SSH server & client auditing
 brew "ssh-audit"
-# Protect from brute force attacks against SSH
-brew "sshguard"
 # Organize software neatly under a single directory tree (e.g. /usr/local)
 brew "stow"
-# Standard Operating Procedures for AI agents using natural language
-brew "strands-agents-sops"
-# Feature-rich command-line audio/video downloader
-brew "yt-dlp"
-# Multi-modal AI tool to extract and summarize content
-brew "summarize"
 # Symbolic link maintenance utility
 brew "symlinks"
 # Netcat-like tool over Tailscale's data plane, without its control plane
 brew "tailcat"
 # Very fast implementation of tldr in Rust
 brew "tealdeer"
-# CLI for interacting with TektonCD
-brew "tektoncd-cli"
-# Record, share and export your terminal as a animated SVG image
-brew "termsvg"
-# Tool to generate documentation from Terraform modules
-brew "terraform-docs"
 # Tool which checks for the support of TLS/SSL ciphers and flaws
 brew "testssl"
-# Define your dev environment as code. For microservice apps on Kubernetes
-brew "tilt"
-# Package manager for Kubernetes, powered by CUE and inspired by Helm
-brew "timoni"
 # Detect terminal injection, homograph, and pipe-to-shell attacks
 brew "tirith"
-# Manage worktrees without managing worktrees
-brew "treehouse"
 # Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment
 brew "ttl"
-# Code review TUI with vim keybindings
-brew "tuicr"
 # Terminal UI OS (Terminal Multiplexer)
 brew "tuios"
-# Customize your Claude Code themes, thinking verbs, and more
-brew "tweakcc"
 # AI-powered git commit assistant written in Go
 brew "vibecheck"
 # CLI Semantic Coding Agent
 brew "vtcode"
-# Security-oriented runtime that runs WebAssembly Components via MCP
-brew "wassette"
-# Watch files and take action when they change
-brew "watchman"
 # Entity-level semantic merge driver for Git using tree-sitter
 brew "weave"
 # Command-line client for WebSockets
@@ -462,34 +318,20 @@ brew "wireguard-tools"
 brew "wireshark"
 # CLI for Git worktree management, designed for parallel AI agent workflows
 brew "worktrunk"
-# CSV CLI magician written in Rust
-brew "xan"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen"
 # Check your $HOME for unwanted files and directories
 brew "xdg-ninja", args: ["HEAD"]
-# Terminal Excel viewer with an interactive TUI
-brew "xleak"
-# JavaScript package manager
-brew "yarn"
-# Process YAML, JSON, XML, CSV and properties documents from the CLI
-brew "yq"
 # Terminal coding agent you own
 brew "zero"
-# Rust-first autonomous agent runtime
-brew "zeroclaw"
-# Shell extension to navigate your filesystem faster
-brew "zoxide"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Feature-rich syntax highlighting for Zsh
-brew "zsh-fast-syntax-highlighting"
 # Blazingly fast Zsh syntax highlighter
 brew "zsh-patina"
 # Native, fast starting Clojure interpreter for scripting.
 brew "borkdude/brew/babashka"
 brew "babashka/brew/neil"
-# Remote agentic coding platform - control AI assistants from anywhere
+# Governed agentic automation engine
 brew "coleam00/archon/archon"
 # Safety-first disk cleanup command-line tool
 brew "harry0703/tap/mangodisk-cli", trusted: true
@@ -513,8 +355,6 @@ brew "wasmcloud/wasmcloud/wash"
 brew "yoanbernabeu/tap/grepai"
 # Keep your computer awake while AI coding agents are working
 cask "adrafinil"
-# Note editor and whiteboard
-cask "affine"
 # Browse, search and analyse your past AI coding sessions
 cask "agentsview"
 # AI-powered meeting assistant
@@ -523,44 +363,26 @@ cask "altar-ai"
 cask "altersend"
 # AI dictation app
 cask "amical"
-# Transfer files from and to an Android smartphone
-cask "android-file-transfer"
 # Keyboard-driven screen annotation tool
 cask "annotate"
-# Autonomous multi-session AI coding
-cask "auto-claude"
 # Subtitle generator for audio and video files
 cask "auto-subs"
 # Screen recorder
 cask "bettercapture"
 # Replacement for the built-in Cmd+Tab app switcher
 cask "bettercmdtab"
-# Open source, extensible AI agent that goes beyond code suggestions
-cask "block-goose"
 # Open-source agentic browser
 cask "browseros"
 # Native GUI for Homebrew casks
 cask "caskhub"
-# Infinite zoomable canvas with editor, terminal, and browser panels
-cask "cate"
-# Anthropic's official Claude AI desktop app
-cask "claude"
 # Visualise and analyse Claude Code session executions
 cask "claude-devtools"
-# Log viewer for ConfigMgr, Intune, and Windows diagnostic logs
-cask "cmtrace-open"
-# Ghostty-based terminal with vertical tabs and notifications for AI coding agents
-cask "cmux"
+# Menu bar dashboard for Claude Code sessions
+cask "claudoscope"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
-# Menu bar usage monitor for Codex and Claude
-cask "steipete/tap/codexbar"
 # MCP client and inspector
 cask "context"
-# Write, edit, and chat about your code with AI
-cask "cursor"
-# Reverse-engineered reimplementation of Twilight Princess
-cask "dusklight"
 # Frontend for browsing and launching games from your multi-platform collection
 cask "es-de"
 # Per-application volume mixer, equalizer, and audio router
@@ -625,14 +447,16 @@ cask "font-tinos-nerd-font"
 cask "font-ubuntu-mono-nerd-font"
 cask "font-ubuntu-nerd-font"
 cask "font-victor-mono-nerd-font"
+# Rule-based file automation
+cask "forel"
 # Kubernetes IDE
 cask "freelens"
+# Compatibility layer for running Windows and Steam games
+cask "gamehub"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Cast media files to Smart TVs and Chromecast devices
-cask "go2tv"
 # Web browser
 cask "google-chrome"
 # AI teammates that work across your apps and tools
@@ -643,12 +467,8 @@ cask "grok-build"
 cask "handy"
 # Open-source desktop AI agent
 cask "hermes-desktop"
-# Tool to run Windows games
-cask "highball"
 # Homebrew's official GUI
 cask "homebrew-app"
-# Menu bar application that displays the CPU speed limit due to thermal issues
-cask "hot"
 # Free and open-source media player
 cask "iina"
 # Open-source keystroke visualiser
@@ -659,8 +479,6 @@ cask "knockknock"
 cask "kodi"
 # Audible audiobook manager and liberator
 cask "libation"
-# Discover, download, and run local LLMs
-cask "lm-studio"
 # Privacy-first, open-source platform for knowledge sharing and management
 cask "logseq"
 # Agent-native code editor
@@ -673,12 +491,8 @@ cask "macparakeet"
 cask "macshot"
 # Tool to create bootable USB installers
 cask "macusb"
-# AI agent command center
-cask "maestro"
 # Safety-first disk cleaner and disk space analyzer
 cask "harry0703/tap/mangodisk", trusted: true
-# Multi-platform web browser
-cask "microsoft-edge"
 # Middle-click and middle-drag via three-finger trackpad gestures
 cask "middledrag"
 # Interactive tool for analyzing MongoDB data
@@ -707,12 +521,10 @@ cask "orchard"
 cask "overview"
 # Home media server
 cask "plex-media-server"
+# Browse, manage, inspect containers and images
+cask "podman-desktop"
 # Easy to use Disk Cleanup Tools
 cask "prettyclean"
-# Third-party Remote Play client for PlayStation consoles
-cask "pxplay"
-# Disk space analyzer
-cask "radix"
 # Desktop app for inspecting React JS and React Native projects
 cask "reactotron"
 # Move and resize windows using keyboard shortcuts or snap areas
@@ -721,10 +533,6 @@ cask "rectangle"
 cask "relay"
 # Menu bar dashboard for GitHub repository health
 cask "steipete/tap/repobar"
-# Sketch and take handwritten notes
-cask "rnote"
-# Open-source AI coworker, with memory
-cask "rowboat"
 # Open source virtual/remote desktop application
 cask "rustdesk"
 # GUI for Claude Code
@@ -741,26 +549,16 @@ cask "spokenly"
 cask "steam"
 # Run multiple Claude Code instances simultaneously using git worktrees
 cask "stravu-crystal"
-# Open-source media center
-cask "stremio"
 # Subtitle editor
 cask "subtitle-edit"
-# Terminal for orchestrating agents
-cask "superset"
 # Dictation tool including LLM reformatting
 cask "superwhisper"
 # Native database client for many database types
 cask "tablepro"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
-# Native GUI for Homebrew package management
-cask "taphouse"
 # Visual workspace for editable LLM context graphs
 cask "thoughtdag"
-# Desktop application to install, manage, and run MCP servers
-cask "toolhive-studio"
-# Paste-once, run-once clipboard cleaner for terminal snippets
-cask "steipete/tap/trimmy"
 # Desktop application for Unsloth Studio
 cask "unsloth"
 # Virtual machines UI using QEMU
@@ -777,8 +575,6 @@ cask "whatcable"
 cask "wireshark-app"
 # On-device voice dictation
 cask "yap-app"
-mas "GarageBand", id: 682658836
-mas "iMovie", id: 408981434
 mas "Keynote", id: 409183694
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
@@ -803,7 +599,7 @@ vscode "chrmarti.regex"
 vscode "codezombiech.gitignore"
 vscode "connor4312.nodejs-testing"
 vscode "cuelangorg.vscode-cue"
-vscode "cweijan.vscode-office"
+vscode "dart-code.dart-code"
 vscode "davidanson.vscode-markdownlint"
 vscode "devfile.vscode-devfile"
 vscode "djblue.portal"
@@ -823,7 +619,6 @@ vscode "google.gemini-cli-vscode-ide-companion"
 vscode "hashicorp.hcl"
 vscode "hediet.vscode-drawio"
 vscode "helixdb.helixql"
-vscode "hverlin.mise-vscode"
 vscode "immanueltikhonov.droast"
 vscode "jebbs.plantuml"
 vscode "jetmartin.bats"
@@ -839,7 +634,6 @@ vscode "metalbear.mirrord"
 vscode "mhutchie.git-graph"
 vscode "mightbesimon.emoji-icons"
 vscode "mindaro-dev.file-downloader"
-vscode "mkhl.direnv"
 vscode "mkxml.vscode-filesize"
 vscode "ms-azuretools.vscode-containers"
 vscode "ms-azuretools.vscode-docker"
@@ -943,5 +737,3 @@ cargo "cargo-sweep"
 cargo "cargo-watch"
 cargo "grcov"
 cargo "krokiet"
-uv "graphifyy"
-uv "headroom-ai[all]"

@@ -48,6 +48,14 @@
 [credential]
 	helper = osxkeychain
 
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+
 [column]
 	ui = auto                  # Use columns when output is to terminal
 	branch = auto              # Columnize branch list
@@ -157,3 +165,4 @@
 
 [worktree]
 	guessRemote = true
+

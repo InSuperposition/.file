@@ -4,10 +4,10 @@
 alias ls='ls --color=always'
 
 # List directory contents in long format with human-readable file sizes
-alias ll='lsd -lh'
+alias ll='eza -lh'
 
 # List all files including hidden ones in long format with human-readable file sizes
-alias la='lsd -lha'
+alias la='eza -lha'
 
 alias lpth='echo $PATH | tr ":" "\n"'
 
