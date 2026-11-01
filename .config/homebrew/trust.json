@@ -20,6 +20,7 @@
   ],
   "trustedcasks": [
     "harry0703/tap/mangodisk",
+    "stablyai/orca/orca",
     "terraform-linters/tap/tflint"
   ],
   "trustedformulae": [

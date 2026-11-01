@@ -10,6 +10,7 @@ tap "modem-dev/tap"
 tap "mongodb/brew", trusted: true
 tap "opencode-ai/tap", trusted: true
 tap "robusta-dev/holmesgpt", trusted: true
+tap "stablyai/orca"
 tap "steipete/tap", trusted: true
 tap "teamookla/speedtest", trusted: true
 tap "terraform-linters/tap", trusted: { casks: ["tflint"] }
@@ -254,8 +255,6 @@ brew "playwright-cli"
 brew "potrace"
 # QR Code generation
 brew "qrencode"
-# AI-powered command-line workflow tool for developers
-brew "qwen-code"
 # Sovereign code forge built on Git
 brew "radicle"
 # Multi-agent orchestration framework for autonomous AI task completion
@@ -322,6 +321,8 @@ brew "worktrunk"
 brew "xcodegen"
 # Check your $HOME for unwanted files and directories
 brew "xdg-ninja", args: ["HEAD"]
+# Modern network bandwidth testing with TUI
+brew "xfr"
 # Terminal coding agent you own
 brew "zero"
 # UNIX shell (command interpreter)
@@ -355,14 +356,8 @@ brew "wasmcloud/wasmcloud/wash"
 brew "yoanbernabeu/tap/grepai"
 # Keep your computer awake while AI coding agents are working
 cask "adrafinil"
-# Browse, search and analyse your past AI coding sessions
-cask "agentsview"
-# AI-powered meeting assistant
-cask "altar-ai"
 # Secure, peer-to-peer file transfer app
 cask "altersend"
-# AI dictation app
-cask "amical"
 # Keyboard-driven screen annotation tool
 cask "annotate"
 # Subtitle generator for audio and video files
@@ -375,84 +370,25 @@ cask "bettercmdtab"
 cask "browseros"
 # Native GUI for Homebrew casks
 cask "caskhub"
-# Visualise and analyse Claude Code session executions
-cask "claude-devtools"
-# Menu bar dashboard for Claude Code sessions
-cask "claudoscope"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
 # MCP client and inspector
 cask "context"
+# Tool to run Windows software
+cask "crossover"
 # Frontend for browsing and launching games from your multi-platform collection
 cask "es-de"
 # Per-application volume mixer, equalizer, and audio router
 cask "finetune"
 # Web browser
 cask "firefox"
-cask "font-3270-nerd-font"
 cask "font-aclonica"
-cask "font-agave-nerd-font"
-cask "font-anonymice-nerd-font"
-cask "font-arimo-nerd-font"
-cask "font-bigblue-terminal-nerd-font"
-cask "font-bitstream-vera-sans-mono-nerd-font"
-cask "font-blex-mono-nerd-font"
-cask "font-caskaydia-cove-nerd-font"
-cask "font-code-new-roman-nerd-font"
-cask "font-cousine-nerd-font"
-cask "font-daddy-time-mono-nerd-font"
-cask "font-dancing-script"
-cask "font-dejavu-sans-mono-nerd-font"
-cask "font-droid-sans-mono-nerd-font"
-cask "font-fantasque-sans-mono-nerd-font"
 cask "font-fira-code-nerd-font"
 cask "font-fira-mono-nerd-font"
-cask "font-go-mono-nerd-font"
-cask "font-gohufont-nerd-font"
-cask "font-hack-nerd-font"
 cask "font-hasklug-nerd-font"
-cask "font-heavy-data-nerd-font"
-cask "font-hurmit-nerd-font"
-cask "font-ibm-plex-sans-hebrew"
-cask "font-im-writing-nerd-font"
-cask "font-inconsolata-go-nerd-font"
-cask "font-inconsolata-lgc-nerd-font"
-cask "font-inconsolata-nerd-font"
-cask "font-iosevka-nerd-font"
-cask "font-jetbrains-mono-nerd-font"
-cask "font-lekton-nerd-font"
-cask "font-liberation-nerd-font"
-cask "font-lilex-nerd-font"
-cask "font-m+-nerd-font"
 cask "font-meslo-lg-nerd-font"
-cask "font-monofur-nerd-font"
-cask "font-monoid-nerd-font"
-cask "font-mononoki-nerd-font"
-cask "font-noto-nerd-font"
-cask "font-noto-sans-hebrew"
-cask "font-noto-serif-hebrew"
-cask "font-open-sans-hebrew"
-cask "font-overpass-nerd-font"
-cask "font-playpen-sans-hebrew"
-cask "font-profont-nerd-font"
-cask "font-proggy-clean-tt-nerd-font"
-cask "font-roboto-mono-nerd-font"
-cask "font-sauce-code-pro-nerd-font"
-cask "font-sf-hebrew"
-cask "font-shure-tech-mono-nerd-font"
-cask "font-space-mono-nerd-font"
-cask "font-symbols-only-nerd-font"
-cask "font-terminess-ttf-nerd-font"
-cask "font-tinos-nerd-font"
-cask "font-ubuntu-mono-nerd-font"
-cask "font-ubuntu-nerd-font"
-cask "font-victor-mono-nerd-font"
 # Rule-based file automation
 cask "forel"
 # Kubernetes IDE
 cask "freelens"
-# Compatibility layer for running Windows and Steam games
-cask "gamehub"
 # Set of tools to manage resources and applications hosted on Google Cloud
 cask "gcloud-cli"
 # Terminal emulator that uses platform-native UI and GPU acceleration
@@ -477,16 +413,10 @@ cask "keycastr"
 cask "knockknock"
 # Free and open-source media player
 cask "kodi"
-# Audible audiobook manager and liberator
-cask "libation"
 # Privacy-first, open-source platform for knowledge sharing and management
 cask "logseq"
-# Agent-native code editor
-cask "lumide"
 # Archive manager
 cask "macpacker"
-# Local speech-to-text, transcription, and meeting recording
-cask "macparakeet"
 # Screenshot and screen recording tool
 cask "macshot"
 # Tool to create bootable USB installers
@@ -495,12 +425,8 @@ cask "macusb"
 cask "harry0703/tap/mangodisk", trusted: true
 # Middle-click and middle-drag via three-finger trackpad gestures
 cask "middledrag"
-# Interactive tool for analyzing MongoDB data
-cask "mongodb-compass"
 # Menubar app to easily manage external drives
 cask "mountmate"
-# Local-first dictation and meeting transcription
-cask "muesli"
 # Read-only disk space visualiser
 cask "neodisk"
 # Network diagnostics tool
@@ -511,10 +437,10 @@ cask "nordvpn"
 cask "nvidia-geforce-now"
 # Utility for launching applications and containers on remote Linux systems
 cask "nvidia-sync"
-# Instant actions for selected text
-cask "openclip"
 # Replacement for Docker Desktop
 cask "orbstack"
+# IDE for orchestrating AI coding agents across terminals and worktrees
+cask "stablyai/orca/orca", trusted: true
 # Native GUI for Apple Containers
 cask "orchard"
 # Create live window previews for any application
@@ -531,12 +457,8 @@ cask "reactotron"
 cask "rectangle"
 # Menu bar app for building LLM prompts from files, clipboard and voice notes
 cask "relay"
-# Menu bar dashboard for GitHub repository health
-cask "steipete/tap/repobar"
 # Open source virtual/remote desktop application
 cask "rustdesk"
-# GUI for Claude Code
-cask "sculptor"
 # System monitor for Apple Silicon with ANE, Media Engine and bandwidth tracking
 cask "siliconscope"
 # Manage, sync, and organise AI agent skills across coding tools
@@ -547,12 +469,6 @@ cask "snes9x"
 cask "spokenly"
 # Video game digital distribution service
 cask "steam"
-# Run multiple Claude Code instances simultaneously using git worktrees
-cask "stravu-crystal"
-# Subtitle editor
-cask "subtitle-edit"
-# Dictation tool including LLM reformatting
-cask "superwhisper"
 # Native database client for many database types
 cask "tablepro"
 # Mesh VPN based on WireGuard
@@ -561,8 +477,6 @@ cask "tailscale-app"
 cask "thoughtdag"
 # Desktop application for Unsloth Studio
 cask "unsloth"
-# Virtual machines UI using QEMU
-cask "utm"
 # Open-source code editor
 cask "visual-studio-code"
 # Multimedia player
@@ -575,6 +489,8 @@ cask "whatcable"
 cask "wireshark-app"
 # On-device voice dictation
 cask "yap-app"
+# Multiplayer code editor
+cask "zed"
 mas "Keynote", id: 409183694
 mas "Numbers", id: 409203825
 mas "Pages", id: 409201541
@@ -604,6 +520,7 @@ vscode "davidanson.vscode-markdownlint"
 vscode "devfile.vscode-devfile"
 vscode "djblue.portal"
 vscode "docker.docker"
+vscode "dustypomerleau.rust-syntax"
 vscode "eamodio.gitlens"
 vscode "editorconfig.editorconfig"
 vscode "efanzh.graphviz-preview"
