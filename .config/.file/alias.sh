@@ -1,7 +1,7 @@
 #!/bin/sh
 
 # ls with color output
-alias ls='eza'
+alias ls='ls --color=always'
 
 # List directory contents in long format with human-readable file sizes
 alias ll='eza -lh'

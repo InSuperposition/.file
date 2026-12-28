@@ -19,12 +19,11 @@
     "yoanbernabeu/tap"
   ],
   "trustedcasks": [
-    "harry0703/tap/mangodisk",
-    "stablyai/orca/orca",
+    "291-group/tap/lan-sheriff",
     "terraform-linters/tap/tflint"
   ],
   "trustedformulae": [
-    "harry0703/tap/mangodisk-cli",
-    "modem-dev/tap/hunk"
+    "borkdude/brew/jet",
+    "harry0703/tap/mangodisk-cli"
   ]
 }

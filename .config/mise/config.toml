@@ -4,11 +4,13 @@ agent-browser = "latest"
 apm = "latest"
 "aqua:matthart1983/netwatch" = "latest"
 atuin = "latest"
+aws-cli = "latest"
 bat = "latest"
 bun = "latest"
 cheat = "latest"
 clojure = "latest"
 deno = "latest"
+eksctl = "latest"
 eza = "latest"
 fzf = "latest"
 git-cliff = "latest"
@@ -31,10 +33,10 @@ superfile = "latest"
 tmux = "latest"
 uv = "latest"
 zellij = "latest"
-zig = "0.16"
+zig = "0.17.1"
 zigmod = "latest"
 zls = "latest"
 
 [settings]
-auto_update = true
 idiomatic_version_file_enable_tools = []
+self_update.auto = true
