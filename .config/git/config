@@ -49,12 +49,12 @@
 	helper = osxkeychain
 
 [credential "https://gist.github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper =
+	helper = !~/.local/share/mise/shims/gh auth git-credential
 
 [credential "https://github.com"]
-	helper = 
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper =
+	helper = !~/.local/share/mise/shims/gh auth git-credential
 
 [column]
 	ui = auto                  # Use columns when output is to terminal
@@ -134,7 +134,7 @@
 	autoStash = false           # Auto-stash before rebase, pop after
 	updateRefs = true           # Update dependent branches during rebase
 	missingCommitsCheck = error # How to handle removed commits in interactive rebase
-	rescheduleFailedExec = true # 
+	rescheduleFailedExec = true #
 
 [rerere]
 	autoupdate = false
@@ -165,4 +165,3 @@
 
 [worktree]
 	guessRemote = true
-
