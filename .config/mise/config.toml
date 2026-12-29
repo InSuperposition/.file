@@ -27,16 +27,11 @@ postgres = "18.1"
 python = "3.12"
 ripgrep = "latest"
 rumdl = "latest"
-rust = "latest"
 sops = "latest"
 starship = "latest"
 superfile = "latest"
-tmux = "latest"
 uv = "latest"
-zellij = "latest"
 zig = "0.17.1"
-zigmod = "latest"
-zls = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = []
