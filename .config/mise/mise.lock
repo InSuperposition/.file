@@ -1404,68 +1404,54 @@ url = "https://github.com/matthart1983/netwatch/releases/download/v1.1.0/netwatc
 url_api = "https://api.github.com/repos/matthart1983/netwatch/releases/assets/939996931"
 provenance = "github-attestations"
 
-[[tools.atuin]]
-version = "18.29.0"
-backend = "aqua:atuinsh/atuin"
+[[tools."aqua:rust-lang/rustup"]]
+version = "1.29.4"
+backend = "aqua:rust-lang/rustup"
 specifiers = ["latest"]
-unsupported_platforms = [
-    "macos-x64",
-    "macos-x64-baseline",
-]
 
-[tools.atuin."platforms.linux-arm64"]
-checksum = "sha256:f173d4ee3200c43970c4e960815d6ecc408c3e2b6627a5605ae70f39073f7b35"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259541"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.linux-arm64"]
+checksum = "sha256:62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/aarch64-unknown-linux-gnu/rustup-init"
 
-[tools.atuin."platforms.linux-arm64-musl"]
-checksum = "sha256:1bd68ef35b39188d004664b5a66227f7fe2c73b599fdf5b4dfca0589fccd7b3c"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259589"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.linux-arm64-musl"]
+checksum = "sha256:62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/aarch64-unknown-linux-gnu/rustup-init"
 
-[tools.atuin."platforms.linux-x64"]
-checksum = "sha256:5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.linux-x64"]
+checksum = "sha256:dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init"
 
-[tools.atuin."platforms.linux-x64-baseline"]
-checksum = "sha256:5cfb3fdd75cbc5ca17c3d709381d67fc2dcc83f34234c957264dad0a15d3cca6"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259889"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.linux-x64-baseline"]
+checksum = "sha256:dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init"
 
-[tools.atuin."platforms.linux-x64-musl"]
-checksum = "sha256:69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259916"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.linux-x64-musl"]
+checksum = "sha256:dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init"
 
-[tools.atuin."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:69b19c4b4eed11dcea413d1b43364cb0b31b649b9fc82ebd16d55b1f7e03eb74"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259916"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-unknown-linux-gnu/rustup-init"
 
-[tools.atuin."platforms.macos-arm64"]
-checksum = "sha256:229223e86a7fa265c168e644a17452a63c56aaad5bed6682ed47e43aaa595ffd"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259477"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.macos-arm64"]
+checksum = "sha256:217d1f3386b158fa54c14e234bf59b060abfb955d511e2603e94ace0467796f8"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/aarch64-apple-darwin/rustup-init"
 
-[tools.atuin."platforms.windows-x64"]
-checksum = "sha256:6a3e95c13e06f3c9e9fbffe5c8c1c505af202943b88dbcc7be4e1d97f661b343"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259861"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.macos-x64"]
+checksum = "sha256:f97e49b1b02ec47930267463c8f1167971e1cef8b664ef98eabb891cdd420d40"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-apple-darwin/rustup-init"
 
-[tools.atuin."platforms.windows-x64-baseline"]
-checksum = "sha256:6a3e95c13e06f3c9e9fbffe5c8c1c505af202943b88dbcc7be4e1d97f661b343"
-url = "https://github.com/atuinsh/atuin/releases/download/v18.29.0/atuin-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/atuinsh/atuin/releases/assets/899259861"
-provenance = "github-attestations"
+[tools."aqua:rust-lang/rustup"."platforms.macos-x64-baseline"]
+checksum = "sha256:f97e49b1b02ec47930267463c8f1167971e1cef8b664ef98eabb891cdd420d40"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-apple-darwin/rustup-init"
+
+[tools."aqua:rust-lang/rustup"."platforms.windows-x64"]
+checksum = "sha256:0dc87b5146cae6cc2f7dd73ba0c44d5937cdbb50b3937d6a5bb3b9a8f303876b"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc/rustup-init.exe"
+
+[tools."aqua:rust-lang/rustup"."platforms.windows-x64-baseline"]
+checksum = "sha256:0dc87b5146cae6cc2f7dd73ba0c44d5937cdbb50b3937d6a5bb3b9a8f303876b"
+url = "https://static.rust-lang.org/rustup/archive/1.29.4/x86_64-pc-windows-msvc/rustup-init.exe"
 
 [[tools.aws-cli]]
 version = "2.44.8"
@@ -1645,6 +1631,16 @@ checksum = "sha256:b6f2774ac46a886adfc51882b1246fb2bc7ea54eda23de045877c09c65990
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.5.0/bun-windows-x64-baseline.zip"
 url_api = "https://api.github.com/repos/oven-sh/bun/releases/assets/900962348"
 
+[[tools."cargo:atuin"]]
+version = "18.29.0"
+backend = "cargo:atuin"
+specifiers = ["latest"]
+
+[[tools."cargo:zsh-patina"]]
+version = "1.13.0"
+backend = "cargo:zsh-patina"
+specifiers = ["latest"]
+
 [[tools.cheat]]
 version = "5.1.0"
 backend = "aqua:cheat/cheat"
@@ -1707,7 +1703,7 @@ url_api = "https://api.github.com/repos/cheat/cheat/releases/assets/356479155"
 
 [[tools.clojure]]
 version = "1.12.8.1691"
-backend = "vfox:clojure"
+backend = "vfox:jdx/vfox-clojure"
 specifiers = ["latest"]
 
 [tools.clojure."platforms.linux-arm64"]
@@ -1753,55 +1749,6 @@ url = "https://download.clojure.org/install/clojure-tools-1.12.8.1691.zip"
 [tools.clojure."platforms.windows-x64-baseline"]
 checksum = "sha256:087ddda076ef59f39d41658eacc50507108515ae7fbd33f6768805cb42176822"
 url = "https://download.clojure.org/install/clojure-tools-1.12.8.1691.zip"
-
-[[tools.deno]]
-version = "2.9.10"
-backend = "core:deno"
-specifiers = ["latest"]
-
-[tools.deno."platforms.linux-arm64"]
-checksum = "sha256:7db6b9499516daa42aab31c1ae5fefe95f091721b1fd664a89b8917ae25fb9a4"
-url = "https://dl.deno.land/release/v2.9.10/deno-aarch64-unknown-linux-gnu.zip"
-
-[tools.deno."platforms.linux-arm64-musl"]
-checksum = "sha256:7db6b9499516daa42aab31c1ae5fefe95f091721b1fd664a89b8917ae25fb9a4"
-url = "https://dl.deno.land/release/v2.9.10/deno-aarch64-unknown-linux-gnu.zip"
-
-[tools.deno."platforms.linux-x64"]
-checksum = "sha256:8e107a598f66d9d48f1999265db7a6e9fc4f3454c30a1a0fe5e02b7ea46f2cd4"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
-
-[tools.deno."platforms.linux-x64-baseline"]
-checksum = "sha256:8e107a598f66d9d48f1999265db7a6e9fc4f3454c30a1a0fe5e02b7ea46f2cd4"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
-
-[tools.deno."platforms.linux-x64-musl"]
-checksum = "sha256:8e107a598f66d9d48f1999265db7a6e9fc4f3454c30a1a0fe5e02b7ea46f2cd4"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
-
-[tools.deno."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:8e107a598f66d9d48f1999265db7a6e9fc4f3454c30a1a0fe5e02b7ea46f2cd4"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-unknown-linux-gnu.zip"
-
-[tools.deno."platforms.macos-arm64"]
-checksum = "sha256:f7fde3590b5f576a51e938fa02aa4dd84765f7056afe5dd525531715f048cd6f"
-url = "https://dl.deno.land/release/v2.9.10/deno-aarch64-apple-darwin.zip"
-
-[tools.deno."platforms.macos-x64"]
-checksum = "sha256:cee473d4b6f2f5ea2b75923805733ffeaabc30d93e59d7cbf6db26f835d33f97"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-apple-darwin.zip"
-
-[tools.deno."platforms.macos-x64-baseline"]
-checksum = "sha256:cee473d4b6f2f5ea2b75923805733ffeaabc30d93e59d7cbf6db26f835d33f97"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-apple-darwin.zip"
-
-[tools.deno."platforms.windows-x64"]
-checksum = "sha256:f1b2c14a48f1c4ff949c35068342bc9a001bc7a05e6b2adfed2fe8ddcdd62b1f"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-pc-windows-msvc.zip"
-
-[tools.deno."platforms.windows-x64-baseline"]
-checksum = "sha256:f1b2c14a48f1c4ff949c35068342bc9a001bc7a05e6b2adfed2fe8ddcdd62b1f"
-url = "https://dl.deno.land/release/v2.9.10/deno-x86_64-pc-windows-msvc.zip"
 
 [[tools.eksctl]]
 version = "0.234.0"
@@ -1873,55 +1820,6 @@ checksum = "sha256:cbb99d8451fe0bb1287505276cada91c40ac2dfb213989d071f914d8251e7
 url = "https://github.com/eksctl-io/eksctl/releases/download/v0.234.0/eksctl_Windows_amd64.zip"
 url_api = "https://api.github.com/repos/eksctl-io/eksctl/releases/assets/857664342"
 provenance = "cosign"
-
-[[tools.eza]]
-version = "0.23.5"
-backend = "vfox:eza"
-specifiers = ["latest"]
-
-[tools.eza."platforms.linux-arm64"]
-checksum = "sha256:40b87ae8628aa2ff0f0d2dc24ab52f689631366385c3da630bae745671fd71ec"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_aarch64-unknown-linux-gnu.tar.gz"
-
-[tools.eza."platforms.linux-arm64-musl"]
-checksum = "sha256:40b87ae8628aa2ff0f0d2dc24ab52f689631366385c3da630bae745671fd71ec"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_aarch64-unknown-linux-gnu.tar.gz"
-
-[tools.eza."platforms.linux-x64"]
-checksum = "sha256:35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-gnu.tar.gz"
-
-[tools.eza."platforms.linux-x64-baseline"]
-checksum = "sha256:35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-gnu.tar.gz"
-
-[tools.eza."platforms.linux-x64-musl"]
-checksum = "sha256:35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-gnu.tar.gz"
-
-[tools.eza."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:35c70c5c43c29108075e58b893234c67ef585f0b53a7eaf8e9e7d4eec9f339b4"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza_x86_64-unknown-linux-gnu.tar.gz"
-
-[tools.eza."platforms.macos-arm64"]
-checksum = "sha256:c351f9506f6e30a8efb61701afc2313986004b8813c466c0f8b947db1ae891e9"
-url = "https://github.com/cargo-bins/cargo-quickinstall/releases/download/eza-0.23.5/eza-0.23.5-aarch64-apple-darwin.tar.gz"
-
-[tools.eza."platforms.macos-x64"]
-checksum = "sha256:61f9ee9ffb8d491be1edece6af496675f92f024dd9ce6cd25dfc5038eb342668"
-url = "https://github.com/cargo-bins/cargo-quickinstall/releases/download/eza-0.23.5/eza-0.23.5-x86_64-apple-darwin.tar.gz"
-
-[tools.eza."platforms.macos-x64-baseline"]
-checksum = "sha256:61f9ee9ffb8d491be1edece6af496675f92f024dd9ce6cd25dfc5038eb342668"
-url = "https://github.com/cargo-bins/cargo-quickinstall/releases/download/eza-0.23.5/eza-0.23.5-x86_64-apple-darwin.tar.gz"
-
-[tools.eza."platforms.windows-x64"]
-checksum = "sha256:bbef561f5cfc8e778649b65e69c9c6e4c836c0fbe83ee3d0a5128091d797ed8a"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza.exe_x86_64-pc-windows-gnu.tar.gz"
-
-[tools.eza."platforms.windows-x64-baseline"]
-checksum = "sha256:bbef561f5cfc8e778649b65e69c9c6e4c836c0fbe83ee3d0a5128091d797ed8a"
-url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza.exe_x86_64-pc-windows-gnu.tar.gz"
 
 [[tools.fzf]]
 version = "0.77.0"
@@ -2224,76 +2122,6 @@ checksum = "sha256:5c8325ced8bacd8418d62706f669e96d9c3578a9237526e34d546900cbc04
 url = "https://github.com/helix-editor/helix/releases/download/25.07.1/helix-25.07.1-x86_64-windows.zip"
 url_api = "https://api.github.com/repos/helix-editor/helix/releases/assets/274144377"
 
-[[tools.herdr]]
-version = "0.9.5"
-backend = "aqua:herdrdev/herdr"
-specifiers = ["latest"]
-
-[tools.herdr."platforms.linux-arm64"]
-checksum = "sha256:17d7536f2da50859523680ef279dffcac8e4a235f4e46fe8da6c2ec44141897c"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-aarch64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898231"
-
-[tools.herdr."platforms.linux-arm64-musl"]
-checksum = "sha256:17d7536f2da50859523680ef279dffcac8e4a235f4e46fe8da6c2ec44141897c"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-aarch64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898231"
-
-[tools.herdr."platforms.linux-x64"]
-checksum = "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898235"
-
-[tools.herdr."platforms.linux-x64-baseline"]
-checksum = "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898235"
-
-[tools.herdr."platforms.linux-x64-musl"]
-checksum = "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898235"
-
-[tools.herdr."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:14d9e8bc8b4a9e0118d77c32266f76d461f09b40342eb23752960bd89f59929d"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-linux-x86_64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898235"
-
-[tools.herdr."platforms.macos-arm64"]
-checksum = "sha256:fb77c2232a05a8035421382c894392f4174e4e38a18e48af3dd0290157c3a7e2"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-aarch64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898230"
-
-[tools.herdr."platforms.macos-x64"]
-checksum = "sha256:5fb0a908ec7f6745e3e245738b06bfad56c46391c391ab3c0955fbead01f1369"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-x86_64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898229"
-
-[tools.herdr."platforms.macos-x64-baseline"]
-checksum = "sha256:5fb0a908ec7f6745e3e245738b06bfad56c46391c391ab3c0955fbead01f1369"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-macos-x86_64"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898229"
-
-[tools.herdr."platforms.windows-x64"]
-checksum = "sha256:d2c6c9c971c43a0bfdde8c692a9a1a7a45c3e4807cd01ae45662b4734fac1cbf"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898234"
-
-[tools.herdr."platforms.windows-x64-baseline"]
-checksum = "sha256:d2c6c9c971c43a0bfdde8c692a9a1a7a45c3e4807cd01ae45662b4734fac1cbf"
-checksum_source = "mise-versions"
-url = "https://github.com/herdrdev/herdr/releases/download/v0.9.5/herdr-windows-x86_64.zip"
-url_api = "https://api.github.com/repos/herdrdev/herdr/releases/assets/640898234"
-
 [[tools.hurl]]
 version = "8.1.0"
 backend = "aqua:Orange-OpenSource/hurl"
@@ -2412,6 +2240,77 @@ url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0
 [tools.java."platforms.windows-x64-baseline"]
 checksum = "sha256:709312cd0420296d9b9de917fe6e28a5b979e875ee5ab91783fb79bcd5857235"
 url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.3%2B9/OpenJDK25U-jdk_x64_windows_hotspot_25.0.3_9.zip"
+
+[[tools.lazyssh]]
+version = "0.3.0"
+backend = "aqua:Adembc/lazyssh"
+specifiers = ["latest"]
+
+[tools.lazyssh."platforms.linux-arm64"]
+checksum = "sha256:d859663160af7d7752ec7bccfa1b6dcff5cb2d2a03cfb1d04b3a1127171f5e35"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058523"
+
+[tools.lazyssh."platforms.linux-arm64-musl"]
+checksum = "sha256:d859663160af7d7752ec7bccfa1b6dcff5cb2d2a03cfb1d04b3a1127171f5e35"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058523"
+
+[tools.lazyssh."platforms.linux-x64"]
+checksum = "sha256:3e87196faf748905f98062040d5a0e056de0e0eb0247413b70c2fc03c3928ad9"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058539"
+
+[tools.lazyssh."platforms.linux-x64-baseline"]
+checksum = "sha256:3e87196faf748905f98062040d5a0e056de0e0eb0247413b70c2fc03c3928ad9"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058539"
+
+[tools.lazyssh."platforms.linux-x64-musl"]
+checksum = "sha256:3e87196faf748905f98062040d5a0e056de0e0eb0247413b70c2fc03c3928ad9"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058539"
+
+[tools.lazyssh."platforms.linux-x64-musl-baseline"]
+checksum = "sha256:3e87196faf748905f98062040d5a0e056de0e0eb0247413b70c2fc03c3928ad9"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058539"
+
+[tools.lazyssh."platforms.macos-arm64"]
+checksum = "sha256:43163742c109e73f2b71db682fe04fb25dac23e132edd6cf93752b26b408e8c8"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058543"
+
+[tools.lazyssh."platforms.macos-x64"]
+checksum = "sha256:8c06b27ddb51939570066682e4fcd55d2453cc6b6c6ca226cb617371f6a51279"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058549"
+
+[tools.lazyssh."platforms.macos-x64-baseline"]
+checksum = "sha256:8c06b27ddb51939570066682e4fcd55d2453cc6b6c6ca226cb617371f6a51279"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058549"
+
+[tools.lazyssh."platforms.windows-x64"]
+checksum = "sha256:ca4353a910e453deb5de68c95d83aa8738ff0e52c4bff919f6d74dc27560a1df"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058548"
+
+[tools.lazyssh."platforms.windows-x64-baseline"]
+checksum = "sha256:ca4353a910e453deb5de68c95d83aa8738ff0e52c4bff919f6d74dc27560a1df"
+checksum_source = "mise-versions"
+url = "https://github.com/Adembc/lazyssh/releases/download/v0.3.0/lazyssh_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/Adembc/lazyssh/releases/assets/302058548"
 
 [[tools.node]]
 version = "26.15.1"

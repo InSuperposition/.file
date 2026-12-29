@@ -29,7 +29,7 @@ else
     compinit -d "$ZSH_COMPDUMP" -C
 fi
 
-eval "$($(brew --prefix)/bin/zsh-patina activate)"
+eval "$(zsh-patina activate)"
 
 ZSHRC_PATH="$XDG_CONFIG_HOME/zsh/.zshrc"
 
