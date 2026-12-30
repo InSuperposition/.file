@@ -1,8 +1,7 @@
+# All options: https://ghostty.org/docs/config/reference
 
 font-family = Hasklug Nerd Font
 font-size = 18
-
-font-thicken = true
 
 font-variation = "wght=420"
 font-variation-bold = "wght=700"
@@ -30,22 +29,18 @@ palette = 13=#d6a4ff
 palette = 14=#6ff1ff
 palette = 15=#ffffff
 
-
 # Modern rendering options
 unfocused-split-opacity = 0.8
 
 # Window configuration
 window-padding-x = 10
 window-padding-y = 10
-window-save-state = "always"
 window-inherit-working-directory = true
 window-inherit-font-size = true
 
 # Shell and environment
 copy-on-select = true
-mouse-hide-while-typing = true
 link-url = true
-shell-integration-features = cursor, sudo, title
 
 # Scrollback and history
 scrollback-limit = 32000000
@@ -56,30 +51,22 @@ cursor-style = "block"
 cursor-style-blink = false
 cursor-color = "#7aa2f7"
 
-
-# Advanced features
-macos-titlebar-style = transparent
 confirm-close-surface = false
 
 # Quick terminal feature
 quick-terminal-position = "top"
 quick-terminal-screen = "main"
-quick-terminal-animation-duration = 200
 
-
-# Clipboard
-clipboard-read = "allow"
+# Clipboard. Programs, including ones on a remote machine, must ask to read it.
+clipboard-read = "ask"
 clipboard-write = "allow"
 clipboard-trim-trailing-spaces = true
 clipboard-paste-protection = true
 clipboard-paste-bracketed-safe = true
 
-# Background blur (macOS)
+# Background blur
 background-opacity = 0.9
 background-blur-radius = 40
-
-# Auto-update check
-auto-update = "check"
 
 # Mouse
 mouse-hide-while-typing = true
@@ -89,4 +76,8 @@ mouse-shift-capture = true
 shell-integration = detect
 shell-integration-features = cursor,sudo,title
 
+# macOS
 auto-update = check
+font-thicken = true
+macos-titlebar-style = transparent
+window-save-state = always

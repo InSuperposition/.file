@@ -1,17 +1,13 @@
-# theme = "tokyonight_storm"
 theme = "cobalt2"
 
 [editor]
-# line-number = "relative"
-# mouse = false
-
 # Show currently open buffers, only when more than one exists.
 bufferline = "multiple"
 # Highlight all lines with a cursor
 cursorline = true
 # Use relative line numbers
 line-number = "relative"
-# Show a ruler at column 120
+# Show a ruler at column 80
 rulers = [80]
 # Force the theme to show colors
 true-color = true
