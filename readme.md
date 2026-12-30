@@ -1,6 +1,6 @@
 # `.file` repository
 
-> a dotfile repository for macOS on Apple silicon, using [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) to compartmentalize shell configuration. Requires [GNU `stow`](https://www.gnu.org/software/stow/), [Homebrew](https://brew.sh/) and [`git`](https://git-scm.com/). Uses the amazing [`mise`](https://mise.jdx.dev/) to create environments for various programming languages.
+> a dotfile repository for macOS on Apple silicon, using [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) to compartmentalize shell configuration. Uses the amazing [`mise`](https://mise.jdx.dev/) to link the files and install the tools, and [Homebrew](https://brew.sh/) to install the apps.
 
 ## Setup
 
@@ -45,13 +45,13 @@ The detailed guides are in `doc/`, which is kept out of Git.
 
 ### Set up a new machine
 
-1. On GitHub click 'Use this template' or fork the repo.
+1. On GitHub click 'Use this template' or fork the repo. Keep it public until
+   the setup is done, because the new machine has no GitHub login yet.
 1. In your new repo, **change git user name and email** in [`.config/git/config`](.config/git/config).
-1. Install [Homebrew](https://brew.sh/#install).
-1. If `~/.bashrc`, `~/.bash_profile` or `~/.zshenv` is a real file, move it
-   aside. `stow` stops without changing anything when a file is in the way.
-1. Install [mise](https://mise.jdx.dev/installing-mise.html), then let it install
-   the packages and tools, link the configuration, and add the Git hook:
+1. Install [Homebrew](https://brew.sh/#install). It also installs Apple's
+   developer tools, which include Git and a compiler.
+1. Install [mise](https://mise.jdx.dev/installing-mise.html), then let it link
+   the configuration, install the tools, and add the Git hook:
 
    ```sh
    curl -fsSL https://mise.run | sh
@@ -59,6 +59,13 @@ The detailed guides are in `doc/`, which is kept out of Git.
    ~/.local/bin/mise trust ~/.file/mise.toml
    ```
 
+   - If it stops because a real file such as `~/.bashrc` is in the way, add
+     `--force-dotfiles`. mise moves the old file to
+     `~/.local/state/mise/dotfiles-backups/`.
+   - If a tool fails to install, run the same command again. The links are
+     already in place, and finished parts are skipped.
+
+1. Sign in to the App Store. The Brewfile installs apps from it.
 1. Open a new terminal and install the Homebrew packages:
 
    ```sh
@@ -124,23 +131,33 @@ this machine, including Rust tools that mise installs.
 - [Homebrew Bundle](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
 - [Mac App Store CLI](https://github.com/mas-cli/mas)
 
-### Stow
+### Links
 
-[GNU `stow`](https://www.gnu.org/software/stow/manual/stow.html) links the files
-in this repo into `$HOME`. [`.stowrc`](.stowrc) sets that target, so the repo can
-be anywhere. [`.stow-local-ignore`](.stow-local-ignore) lists what is not linked.
+mise links the files listed under `[dotfiles]` in [`mise.toml`](mise.toml) into
+`$HOME`. Nothing else is linked. To link a new file or folder, add a line there,
+then run these commands from the repo:
 
 ```sh
-# Link new files (run from the repo)
-stow .
+# Show what would change
+mise dot apply --dry-run
+
+# Create the links
+mise dot apply
 
 # Reload the zsh configuration
 sz
 
-# Find links that no longer point to anything, then delete them
+# After removing a line: find links that no longer point to anything, then
+# delete them
 symlinks -rv ~/.config | grep dangling
 symlinks -rd ~/.config
 ```
+
+List single files, not the folder, when a program also keeps its own data or
+logins there. `~/.claude` is an example. A linked folder would store that data in
+this public repo.
+
+- [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 
 ### mise
 

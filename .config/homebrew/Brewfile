@@ -182,8 +182,6 @@ brew "sping"
 brew "sqlmux"
 # SSH server & client auditing
 brew "ssh-audit"
-# Organize software neatly under a single directory tree (e.g. /usr/local)
-brew "stow"
 # Symbolic link maintenance utility
 brew "symlinks"
 # Netcat-like tool over Tailscale's data plane, without its control plane

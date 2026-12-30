@@ -11,17 +11,10 @@ fi
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 mise="${HOME}/.local/bin/mise"
 
-# stow stops when a real file is already in the way.
-aside="$(mktemp -d)"
-for file in .bash_profile .bashrc .profile .zprofile .zshenv .zshrc; do
-  if [ -e "${HOME}/${file}" ]; then
-    mv "${HOME}/${file}" "${aside}/"
-  fi
-done
-
 curl -fsSL https://mise.run | sh
 "${mise}" trust mise.toml
-"${mise}" bootstrap --yes --skip tools,task
+# The runner has startup files of its own. --force-dotfiles backs them up.
+"${mise}" bootstrap --yes --force-dotfiles --skip tools,task
 "${mise}" install atuin ripgrep rust starship \
   actionlint aqua:google/keep-sorted bats betterleaks hk shellcheck
 "${mise}" run bootstrap

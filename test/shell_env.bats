@@ -249,3 +249,22 @@ was_rejected() { [ "${output}" = "[]" ] && [[ "${stderr}" == *"XDG_RUNTIME_DIR u
   chmod 755 "${BATS_TEST_TMPDIR}"
   source_xdg_only XDG_RUNTIME_DIR "${BATS_TEST_TMPDIR}" was_rejected
 }
+
+@test "every configuration file in the repository is linked into \$HOME" {
+  cd "${BATS_TEST_DIRNAME:?}/.."
+  local file files missing=
+  files="$(git ls-files .apm .bash_profile .bashrc .claude .config .zshenv)"
+  [ -n "${files}" ]
+  while IFS= read -r file; do
+    [ "${HOME}/${file}" -ef "${file}" ] || missing="${missing} ${file}"
+  done <<<"${files}"
+  [ -z "${missing}" ] || { echo "not linked:${missing}"; return 1; }
+}
+
+@test "folders with program data are not links into the repository" {
+  local folder
+  for folder in .apm .claude .config .config/atuin; do
+    [ -d "${HOME}/${folder}" ]
+    [ ! -L "${HOME}/${folder}" ]
+  done
+}
