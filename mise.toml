@@ -1,0 +1,52 @@
+# Links, tools and tasks for this repository. Not linked into $HOME.
+# Tools for every directory belong in .config/mise/config.toml.
+
+# Links in $HOME to the files in this repository. Only what is listed is linked.
+# List single files where a program also keeps its own data or logins, such as
+# ~/.claude. A linked folder would store them in this public repository.
+[dotfiles]
+# keep-sorted start
+"~/.apm/apm.lock.yaml" = ".apm/apm.lock.yaml"
+"~/.apm/apm.yml" = ".apm/apm.yml"
+"~/.apm/config.json" = ".apm/config.json"
+"~/.bash_profile" = ".bash_profile"
+"~/.bashrc" = ".bashrc"
+"~/.claude/CLAUDE.md" = ".claude/CLAUDE.md"
+"~/.claude/output-styles" = ".claude/output-styles"
+"~/.config/.file" = ".config/.file"
+"~/.config/atuin/config.toml" = ".config/atuin/config.toml"
+"~/.config/clojure" = ".config/clojure"
+"~/.config/ghostty" = ".config/ghostty"
+"~/.config/git" = ".config/git"
+"~/.config/helix" = ".config/helix"
+"~/.config/homebrew" = ".config/homebrew"
+"~/.config/mise" = ".config/mise"
+"~/.config/mpv" = ".config/mpv"
+"~/.config/rumdl.toml" = ".config/rumdl.toml"
+"~/.config/starship" = ".config/starship"
+"~/.config/xdg" = ".config/xdg"
+"~/.config/zsh" = ".config/zsh"
+"~/.config/zsh-patina" = ".config/zsh-patina"
+"~/.zshenv" = ".zshenv"
+# keep-sorted end
+
+[settings]
+dotfiles.relative_symlinks = true
+
+[tasks.bootstrap]
+description = "Install the Git hook"
+run = "hk install --mise"
+
+[tasks.check]
+description = "Run every check on every file"
+run = "hk check --all"
+
+[tools]
+# keep-sorted start
+"aqua:google/keep-sorted" = "latest"
+actionlint = "latest"
+bats = "latest"
+betterleaks = "latest"
+hk = "latest"
+shellcheck = "latest"
+# keep-sorted end

@@ -1,267 +1,186 @@
 # `.file` repository
 
-> a dotfile repository using [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) to compartmentalize shell configuration. Requires [GNU `stow`](https://www.gnu.org/software/stow/), [Homebrew](https://brew.sh/) and [`git`](https://git-scm.com/). Uses the amazing [`mise`](https://mise.jdx.dev/) to create environments for various programming languages.
+> a dotfile repository for macOS on Apple silicon, using [XDG Base Directory Specification](https://specifications.freedesktop.org/basedir-spec/basedir-spec-latest.html) to compartmentalize shell configuration. Uses the amazing [`mise`](https://mise.jdx.dev/) to link the files and install the tools, and [Homebrew](https://brew.sh/) to install the apps.
 
 ## Setup
 
-### Shell Configuration on 󰀵 (OS X)
+### Shell configuration
 
-#### `zsh`
+Each setting has one home, chosen by the shell modes that need it.
 
-This repo's `.zshenv` redirects zsh configuration and makes user-installed,
-Mise-managed, and Homebrew commands available to interactive and
-non-interactive shells.
+| Shell mode | Example | zsh reads | bash reads |
+| --- | --- | --- | --- |
+| Non-interactive, non-login | script, `ssh host cmd` | `.zshenv` | nothing (`.bashrc` for some SSH commands) |
+| Non-interactive, login | editor or agent running `-lc` | `.zshenv`, `.zprofile` | `.bash_profile` |
+| Interactive, non-login | new pane or subshell | `.zshenv`, `.zshrc` | `.bashrc` |
+| Interactive, login | new macOS terminal window | `.zshenv`, `.zprofile`, `.zshrc` | `.bash_profile` |
 
-```sh
-export ZDOTDIR="$HOME/.config/zsh"
-export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
-```
+`.zprofile` and `.zshrc` are in `.config/zsh/`, because `.zshenv` sets `ZDOTDIR`.
 
-The actual file also adds Homebrew paths when they exist and removes duplicate
-PATH entries.
+| Kind of setting | Home |
+| --- | --- |
+| XDG variables | [`.config/xdg/init.sh`](.config/xdg/init.sh) |
+| `PATH` order | [`.config/.file/path.sh`](.config/.file/path.sh) |
+| Static tool variables, such as `CARGO_HOME` | `[env]` in [`.config/mise/config.toml`](.config/mise/config.toml) |
+| Editor | `VISUAL` in [`.config/.file/init.sh`](.config/.file/init.sh): Zed, except over SSH. Otherwise `EDITOR` in the mise config |
+| Interactive setup: prompt, completion, history, aliases | [`.zshrc`](.config/zsh/.zshrc), [`.bashrc`](.bashrc), [`.config/.file/init.sh`](.config/.file/init.sh) |
 
-For shared XDG/history values in interactive and non-interactive shells, see
-the [Zsh environment fix guide](docs/zsh_environment_setup.md), including the
-exact files to change and complete before-and-after contents. Its proposed
-configuration changes are not applied automatically.
+The extension names the shell that can load a file:
+
+| Extension | Meaning |
+| --- | --- |
+| `.sh` | Plain POSIX `sh`. bash and zsh both load it |
+| `.bash` | Needs bash |
+| `.zsh` | Needs zsh |
+
+mise applies `[env]` to the tools it starts and to interactive shells. To give
+the same variables to another program in a script, run
+`mise exec -- <command>`.
 
 ### SSH access to the Herdr host
 
 Start Herdr manually in Mini-me's authenticated local Terminal, then attach
 from Peterson. Claude and Git use the host's credentials inside Herdr panes.
-For the step-by-step workflow, start with the
-[Herdr + Claude quick-start](docs/herdr_claude_quickstart.md).
-Use the [SSH, Herdr, Claude, and Git setup guide](docs/ssh-herdr-setup.md)
-for setup and acceptance checks. Its LaunchAgent appendix is for a future
-session, not an installed background service.
+The detailed guides are in `doc/`, which is kept out of Git.
 
-Optional research, not enabled by this setup:
+### Set up a new machine
 
-- [Claude subscription tokens with fnox + age](docs/claude_fnox_age.md)
-- [fnox and SOPS opportunities for this repo](docs/secrets_fnox_sops.md)
-
-### `.file` repo Installation
-
-1. Install [`homebrew`](https://brew.sh/#install)
+1. On GitHub click 'Use this template' or fork the repo. Keep it public until
+   the setup is done, because the new machine has no GitHub login yet.
+1. In your new repo, **change git user name and email** in [`.config/git/config`](.config/git/config).
+1. Install [Homebrew](https://brew.sh/#install). It also installs Apple's
+   developer tools, which include Git and a compiler.
+1. Install [mise](https://mise.jdx.dev/installing-mise.html), then let it link
+   the configuration, install the tools, and add the Git hook:
 
    ```sh
-   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+   curl -fsSL https://mise.run | sh
+   ~/.local/bin/mise bootstrap --from https://github.com/<GITHUB_USER_NAME>/.file.git --from-dir ~/.file
+   ~/.local/bin/mise trust ~/.file/mise.toml
    ```
 
-1. Install dependencies `git` and `stow`
+   - If it stops because a real file such as `~/.bashrc` is in the way, add
+     `--force-dotfiles`. mise moves the old file to
+     `~/.local/state/mise/dotfiles-backups/`.
+   - If a tool fails to install, run the same command again. The links are
+     already in place, and finished parts are skipped.
 
-   ```sh
-   brew install git stow
-   ```
-
-1. On Github click 'Use this template' or fork repo.
-1. In your new repo, **change git user name and email** in [`.config/git/config`](.config/git/config)
-1. Clone your new repo from your $HOME directory
-
-   ```sh
-   git clone  https://github.com/<GITHUB_USER_NAME>/.file.git
-   ```
-
-1. Run `stow` from $HOME/.file, to symlink config files
-
-   ```sh
-   cd $HOME/.file
-   ```
-
-   ```sh
-   stow .
-   ```
-
-1. Source `.zshrc` or open new terminal
-
-   ```sh
-   source $HOME/.config/zsh/.zshrc
-   ```
-
-   or use this repo's alias to reload zsh's config
-
-   ```sh
-   sz
-   ```
-
-1. Install `brew` packages
+1. Sign in to the App Store. The Brewfile installs apps from it.
+1. Open a new terminal and install the Homebrew packages:
 
    ```sh
    brew bundle install --no-upgrade
    ```
 
+Secrets are not covered: sign in to each service again, and restore keys from
+your own backup.
+
+`~/.bashrc`, `~/.bash_profile` and `~/.zshenv` are links into this repo. Some
+installers add lines to them, so review `git status` before you commit.
+
 ## How It Works
 
 ### XDG Base Directory
 
-[`init.sh`](init.sh) exports the following XDG spec environment variables, other `init.sh` files in [`.config/`](.config/) **depend** on these variables as well.
+[`.config/xdg/init.sh`](.config/xdg/init.sh) exports the XDG variables for bash
+and zsh. Other scripts in [`.config/`](.config/) depend on them.
 
-Some tools an `init.sh` file to setup aliases, run commands, environment variables, etc.
-
-```sh
-export XDG_CONFIG_HOME=$HOME/.config
-export XDG_CACHE_HOME=$HOME/.cache
-export XDG_DATA_HOME=$HOME/.local/share
-export XDG_STATE_HOME=$HOME/.local/state
-export XDG_RUNTIME_DIR="/tmp/${UID}-runtime-dir/"
-```
+Some programs ignore XDG on macOS: Ollama, OrbStack, SSH and VS Code. Zed keeps
+its settings in `~/.config/zed` but its data in `~/Library`. To list the files in
+`$HOME` that do not follow XDG, run
+[`xdg-ninja`](https://github.com/b3nj5m1n/xdg-ninja).
 
 - [XDG Base Directory Summary and list of supported applications](https://wiki.archlinux.org/title/XDG_Base_Directory)
 - [XDG Specification](https://specifications.freedesktop.org/basedir-spec/latest/)
 
-### Git
-
-[`.config/git`](.config/git/config) - user's git config
-
 ### Homebrew
 
-Install brew packages and casks [.config/homebrew/Brewfile](.config/homebrew/Brewfile)
+[`.config/homebrew/Brewfile`](.config/homebrew/Brewfile) lists the packages,
+apps and VS Code extensions.
+
+mise comes first: before you add a command-line tool here, look for it with
+`mise registry <name>`. Use Homebrew only for apps, and for tools that mise does
+not have. Two tools are exceptions: `coreutils`, because mise has a different
+program under that name, and `git`.
 
 ```sh
+# Install what is missing, without upgrades
 brew bundle install --no-upgrade
+
+# Show what is missing
+brew bundle check --verbose --no-upgrade
+
+# Add a package: install it, then record it
+brew install nmap && brew bundle add nmap
+brew install --cask orbstack && brew bundle add --cask orbstack
+
+# Add an App Store app: find its id, then add `mas "Name", id: 123`
+mas list
+brew bundle edit
+
+# Remove a package from the file, then uninstall it
+brew bundle remove --cask orbstack && brew uninstall --cask orbstack
+
+# Move a package from Homebrew to mise
+mise use -g jq && brew uninstall jq && brew bundle remove jq
 ```
 
-or to upgrade to latest versions, drop the --no-upgrade
+Do not run `brew bundle dump --force`. It replaces the file with everything on
+this machine, including Rust tools that mise installs.
 
-```sh
-brew bundle install
-```
-
-`install` is also optional
-
-```sh
-brew bundle
-```
-
-[`.config/homebrew`](.config/homebrew) - contains a list of applications to be installed and locked versions
-
-Update [.config/homebrew/Brewfile](.config/homebrew/Brewfile) with currently installed packages
-
-```sh
-brew bundle dump --force
-```
-
-- [Homebrew Bundle](https://github.com/Homebrew/homebrew-bundle)
+- [Homebrew Bundle](https://docs.brew.sh/Brew-Bundle-and-Brewfile)
 - [Mac App Store CLI](https://github.com/mas-cli/mas)
 
-### Stow
+### Links
 
-[`.stow-local-ignore`](.stow-local-ignore`)
-[gnu `stow`](https://www.gnu.org/software/stow/manual/stow.html) to symlink the contents of the folder in a user's `$HOME` (`~`) folder by default.
-
-### Mise - manage multiple versions of programming languages
-
-[`.config/mise/config.toml`](.config/mise/config.toml)
-
-common commands - <https://mise.jdx.dev/dev-tools/#common-commands>
-
-## Linting
-
-### XDG Compliance
-
-[`xdg-ninja`](https://github.com/b3nj5m1n/xdg-ninja) is a script that checks for any files or directories in the home directory that do not follow the XDG Base Directory Specification.
+mise links the files listed under `[dotfiles]` in [`mise.toml`](mise.toml) into
+`$HOME`. Nothing else is linked. To link a new file or folder, add a line there,
+then run these commands from the repo:
 
 ```sh
-xdg-ninja
+# Show what would change
+mise dot apply --dry-run
+
+# Create the links
+mise dot apply
+
+# Reload the zsh configuration
+sz
+
+# After removing a line: find links that no longer point to anything, then
+# delete them
+symlinks -rv ~/.config | grep dangling
+symlinks -rd ~/.config
 ```
 
-## Stow Configuration Management
+List single files, not the folder, when a program also keeps its own data or
+logins there. `~/.claude` is an example. A linked folder would store that data in
+this public repo.
 
-### .stow-local-ignore
+- [mise dotfiles](https://mise.jdx.dev/dotfiles.html)
 
-The [`.stow-local-ignore`](.stow-local-ignore) file tells GNU Stow which files and directories to exclude when creating symlinks. Current exclusions:
+### mise
 
-- `.DS_Store` - macOS metadata files
-- `.git` - Git repository data
-- `.gitmodules` - Git submodule configuration
-- `.gitignore` - Git ignore patterns
-- `.stowrc` - Stow configuration files
-- `readme.md` - This documentation file
-- `/CLAUDE.md` - Claude AI instructions (repository root only)
-- `^/[^/]*\.sh$` - Shell scripts in repository root
-
-### Essential Commands
+[`.config/mise/config.toml`](.config/mise/config.toml) lists the global tools and
+the static environment variables. Projects add their own in a `mise.toml`.
 
 ```sh
-# Symlink configurations using stow (run from repo root)
-stow .
-
-# Reload zsh configuration
-sz  # alias for sourcing .zshrc
-
-# Install Homebrew packages (without upgrades)
-brew bundle install --no-upgrade
-
-# Install Homebrew packages with upgrades
-brew bundle install
-
-# Update Brewfile with currently installed packages
-brew bundle dump --force
+mise install       # Install all tools
+mise outdated      # Check for updates
+mise self-update   # Update mise itself, including security fixes
 ```
 
-### Development Environment Management
+- [Common mise commands](https://mise.jdx.dev/dev-tools/#common-commands)
+
+## Checks
+
+[`hk`](https://hk.jdx.dev/) runs the linters and shell tests listed in
+[`hk.pkl`](hk.pkl) before each commit, and GitHub Actions runs them for each
+pull request. To run them by hand:
 
 ```sh
-# Mise commands for language version management
-mise install           # Install all tools from config.toml
-mise use node@20       # Use specific version locally
-mise list              # List installed tools
-mise outdated          # Check for updates
+mise run check
 ```
 
-### Maintenance
-
-```sh
-# Find dangling symlinks recursively
-symlinks -vr ~/.config | grep dangling
-
-# Clean up broken symlinks (be careful)
-symlinks -dr ~/.config
-```
-
-## Configuration Structure
-
-### Core Files
-
-- `init.sh` - Main bootstrap script that sets XDG variables and loads all configurations
-- `alias.sh` - Global shell aliases
-- `.zshenv` - **Exports `ZDOTDIR=$HOME/.config/zsh`** to redirect zsh configuration
-- `.config/git/config` - Git configuration and aliases for git and git-lfs
-- `.config/*/init.sh` - Tool-specific initialization scripts
-- `.config/homebrew/Brewfile` - Package management definitions
-- `.config/mise/config.toml` - Programming language versions and packages
-- `.stow-local-ignore` - Files/patterns to exclude from stowing
-
-### Key Architecture
-
-- **XDG Base Directory Structure**: All configurations follow XDG spec with files organized under `.config/`
-- **Modular Initialization**: Each tool has its own `init.sh` file in `.config/[tool]/` that sets up environment variables and configurations
-- **Central Bootstrap**: Main `init.sh` loads all tool-specific configurations and the global `alias.sh`
-- **Symlink Management**: GNU `stow` creates symlinks from this repo to `$HOME` directory
-
-## Development Tools Included
-
-The repository manages versions for:
-
-- Node.js (v22)
-- Python (3.11)
-- Java (Oracle GraalVM)
-- Rust (stable)
-- Deno (2.3.7)
-- Clojure, Bun, and various CLI tools
-
-## Important Notes
-
-- **Repository location flexibility**: The `.stowrc` file (`--target=$HOME`) allows this repository to be placed anywhere on your system
-- Run `stow .` from the repository directory (wherever you cloned it)
-- Brewfile contains both CLI tools and GUI applications
-- Each tool's configuration is self-contained in its `.config/` subdirectory
-- The `.zshenv` file in this repository exports the critical variable that redirects zsh to use XDG-compliant paths
-
-## Cleanup
-
-Recursively delete dangling symlinks
-
-```sh
-symlinks -dvr ~/.config | grep dangling
-```
+The shell tests check the configuration linked into `$HOME`, not other
+checkouts of this repo.

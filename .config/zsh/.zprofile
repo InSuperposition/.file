@@ -1,4 +1,4 @@
+# Read by login shells, after /etc/zprofile.
 
-# Added by OrbStack: command-line tools and integration
-# This won't be added again if you remove it.
-source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+# The system's login files can move its own directories to the front of PATH.
+source "$HOME/.config/.file/path.sh"

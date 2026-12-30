@@ -1,8 +1,13 @@
-#!/bin/zsh
+# Read by interactive zsh. Options: https://zsh.sourceforge.io/Doc/Release/Options.html
 
-# Restore shared settings after macOS startup, then initialize interactive tools.
-source "$ZDOTDIR/init.sh"
 source "$HOME/.config/.file/init.sh"
+
+# Replace the values from /etc/zshrc. Not exported, so that a bash started from
+# this shell does not write to the zsh history file.
+typeset +x HISTFILE HISTSIZE SAVEHIST
+HISTFILE="$XDG_STATE_HOME/zsh/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
 
 # Ensure the history parent directory exists before zsh tries to write HISTFILE.
 [[ ! -d "$XDG_STATE_HOME/zsh" ]] && mkdir -p "$XDG_STATE_HOME/zsh"
@@ -13,38 +18,27 @@ setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_FIND_NO_DUPS
 setopt HIST_SAVE_NO_DUPS
 
-
 [[ ! -d "$XDG_DATA_HOME/zsh/completions" ]] && mkdir -p "$XDG_DATA_HOME/zsh/completions"
 [[ ! -d "$XDG_CACHE_HOME/zsh" ]] && mkdir -p "$XDG_CACHE_HOME/zsh"
 
 typeset -U fpath  # Remove duplicates paths for loading completions
-fpath=("$XDG_DATA_HOME/zsh/completions" $fpath)  # Add personal completions first
+# Personal completions first, OrbStack's last
+fpath=("$XDG_DATA_HOME/zsh/completions" $fpath "$HOME/.orbstack/shell/completions/zsh")
 
-# Lazy load completions - only initialize when first tab completion is used
+# Load completions. compinit ignores its cache when the completion files change,
+# and warns about completion files that other users can edit.
 autoload -Uz compinit
-export ZSH_COMPDUMP="$XDG_DATA_HOME/zsh/completions/zcompdump"
-if [[ -f "$ZSH_COMPDUMP" ]]; then
-    compinit -d "$ZSH_COMPDUMP"
-else
-    compinit -d "$ZSH_COMPDUMP" -C
-fi
+compinit -d "$XDG_CACHE_HOME/zsh/zcompdump"
 
-eval "$(zsh-patina activate)"
+if command -v zsh-patina >/dev/null; then
+    eval "$(zsh-patina activate)"
+fi
 
 ZSHRC_PATH="$XDG_CONFIG_HOME/zsh/.zshrc"
 
-alias ez="code $ZSHRC_PATH"
+alias ez="${VISUAL:-${EDITOR:-hx}} $ZSHRC_PATH"
 alias sz="source $ZSHRC_PATH"
 
-eval "$(atuin init zsh)"
-
-# eval "$(direnv hook zsh)"
-
-# https://tirith.sh/
-# eval "$(tirith init --shell zsh)"
-
-# https://fnox.jdx.dev/
-# eval "$(fnox activate zsh)"
-
-# https://pitchfork.jdx.dev/
-# eval "$(pitchfork activate zsh)"
+if command -v atuin >/dev/null; then
+    eval "$(atuin init zsh)"
+fi

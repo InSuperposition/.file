@@ -1,0 +1,24 @@
+name: check
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-latest # Apple silicon
+    timeout-minutes: 20
+    env:
+      # Avoids the low GitHub API limit for anonymous downloads.
+      GITHUB_TOKEN: ${{ github.token }}
+      # Otherwise `mise run` installs every global tool.
+      MISE_TASK_RUN_AUTO_INSTALL: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: test/prepare-runner.bash
+      - run: ~/.local/bin/mise run check

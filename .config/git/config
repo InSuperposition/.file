@@ -45,9 +45,7 @@
 	sort = -committerdate
 	autoSetupMerge = simple    # Only track same-named remote branches
 
-[credential]
-	helper = osxkeychain
-
+# Apple's and Homebrew's Git use the Keychain for other hosts.
 [credential "https://gist.github.com"]
 	helper =
 	helper = !~/.local/share/mise/shims/gh auth git-credential
@@ -58,8 +56,6 @@
 
 [column]
 	ui = auto                  # Use columns when output is to terminal
-	branch = auto              # Columnize branch list
-	tag = auto                 # Columnize tag list
 
 [commit]
 	verbose = true             # Show diff in commit message editor
@@ -67,19 +63,17 @@
 
 [core]
 	autocrlf = input
-	editor = code --wait
 	pager = bat --paging=always
-	untrackedCache = true
 
 [diff]
 	algorithm = histogram      # Better diff algorithm
 	colorMoved = default
 	mnemonicprefix = true
 	renames = copies           # Detect both renames and copies
-	tool = vscode-diff
+	tool = zed
 
-[difftool "vscode-diff"]
-	cmd = code --wait --diff $LOCAL $REMOTE
+[difftool "zed"]
+	cmd = zed --wait --diff \"$LOCAL\" \"$REMOTE\"
 
 [feature]
 	manyFiles = true   # Optimize for repos with many files
@@ -104,9 +98,7 @@
 [log]
 	abbrevCommit = true        # Use short commit hashes
 	follow = true              # Follow file renames in git log
-	decorate = auto            # Show refs in log output
 	date = relative            # Use relative dates (2 days ago)
-	# showSignature = true       # Show GPG signature info
 
 [maintenance]
 	auto = true
@@ -114,36 +106,31 @@
 
 [merge]
 	conflictStyle = zdiff3
-	tool = vscode-merge
+	tool = zed
 
-[mergetool "vscode-merge"]
-	cmd = code --wait --merge $REMOTE $LOCAL $BASE $MERGED
+[mergetool "zed"]
+	cmd = zed --wait \"$MERGED\"
 
 [pull]
-	rebase = true    # or 'false' for merge, but be explicit
 	ff = only        # Only allow fast-forward merges
 
 [push]
 	autoSetupRemote = true     # Automatically set up remote tracking
-	default = simple
 	followTags = true          # Push annotated tags with commits
 	useForceIfIncludes = true
 
 [rebase]
 	autoSquash = true           # Auto-arrange fixup/squash commits
-	autoStash = false           # Auto-stash before rebase, pop after
 	updateRefs = true           # Update dependent branches during rebase
 	missingCommitsCheck = error # How to handle removed commits in interactive rebase
 	rescheduleFailedExec = true #
 
 [rerere]
-	autoupdate = false
 	enabled = true
 
 [status]
 	showStash = true           # Show stash count in status
 	submoduleSummary = true    # Show submodule changes summary
-	short = false              # Use detailed status by default
 	branch = true              # Always show branch info
 
 [submodule]
@@ -151,13 +138,16 @@
 
 [tag]
 	sort = -version:refname    # Sort tags by version (v2.0 > v1.9)
-	gpgSign = false            # Set to true if you GPG-sign tags
 
 [transfer]
 	fsckObjects = true
 
 [url "git@github.com:"]
 	insteadOf = gh:            # Use: git clone gh:user/repo
+
+# Clone without a login, push with an SSH key.
+[url "git@codeberg.org:"]
+	pushInsteadOf = https://codeberg.org/
 
 [user]
 	email = f.galloway@gmail.com
