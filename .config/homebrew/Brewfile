@@ -1,21 +1,9 @@
-tap "coleam00/archon", trusted: true
-tap "hcavarsan/kftray", trusted: true
-tap "metalbear-co/mirrord", trusted: true
-tap "mongodb/brew", trusted: true
-tap "robusta-dev/holmesgpt", trusted: true
-tap "teamookla/speedtest", trusted: true
-tap "wasmcloud/wasmcloud", trusted: true
-tap "yoanbernabeu/tap", trusted: true
 # Terminal monitor for AI coding agent sessions
 brew "abtop"
 # Architectural Decision Record tool in Rust
 brew "adrs"
 # GPU monitoring tool for NVIDIA/Jetson/Apple Silicon/Tenstorrent
 brew "all-smi"
-# Build OCI images from APK packages directly without Dockerfile
-brew "apko"
-# Sync server for atuin - Improved shell history for zsh, bash, fish and nushell
-brew "atuin-server"
 # Markdown‑native Task Manager & Kanban visualizer for any Git repository
 brew "backlog-md"
 # CLI to audit posture and evaluate compromise blast radius
@@ -30,78 +18,46 @@ brew "bookokrat"
 brew "bttf"
 # Compile shell scripts to static binaries
 brew "bunster"
-# Powerful, enterprise-ready, open source web server with automatic HTTPS
-brew "caddy"
-# Home for the Cluster Management API work, a subproject of sig-cluster-lifecycle
-brew "clusterctl"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
-# Tool for interacting with remote images and registries
-brew "crane"
-# Validate and define text-based and dynamic configuration
-brew "cue"
 # List system USB buses and devices
 brew "cyme"
 # Tool for visualizing dependencies between files and enforcing dependency rules
 brew "dep-tree"
 # Cross-platform disk diagnostics TUI
 brew "diskwatch"
-# Tool for exploring each layer in a docker image
-brew "dive"
 # Agent Builder and Runtime by Docker Engineering
 brew "docker-agent"
 # Terminal document viewer for .docx files
 brew "doxx"
-# Opinionated Dockerfile linter
-brew "droast"
 # Dashboard for a fleet of Git repositories
 brew "drydock"
 # Ultra-fast duplicate file finder TUI/GUI
 brew "dskditto"
-# More intuitive version of du in rust
-brew "dust"
-# Persistent memory system for AI coding agents
-brew "engram"
 # Free, open-source local AWS cloud emulator for integration testing
 brew "fakecloud"
 # Efficient Duplicate File Finder
 brew "fclones"
-# Simple, fast and user-friendly alternative to find
-brew "fd"
 # Detect license usage restrictions in your project
 brew "feluda"
 # S3 object store so reliable you can run it outside datacenters
 brew "garage"
-# Command-line interface for SQLite
-brew "sqlite"
 # GNU debugger
 brew "gdb"
 # Distributed revision control system
 brew "git"
-# Quickly rewrite git repository history
-brew "git-filter-repo"
 # List, fetch and generate .gitignore templates
 brew "git-ignore"
-# Git extension for versioning large files
-brew "git-lfs"
 # Turn any Git repository into a prompt-friendly text ingest for LLMs
 brew "gitingest"
 # Create `.gitignore` using templates from TopTal, GitHub or your own collection
 brew "gitnr"
-# Keyless Git signing using Sigstore
-brew "gitsign"
 # GNU version of the tar archiving utility
 brew "gnu-tar"
-# Like cURL, but for gRPC
-brew "grpcurl"
 # Grammar Checker for Developers
 brew "harper"
 # Command-line editor for HCL
 brew "hcledit"
-# Kubernetes package manager
-brew "helm"
-# Command-line hex viewer
-brew "hexyl"
 # Client library for huggingface.co hub
 brew "hf"
 # HTTP request visualizer with phase-by-phase timing breakdown
@@ -112,34 +68,18 @@ brew "humanbound"
 brew "igrep"
 # Like IntelliSense, but for shells
 brew "intelli-shell"
-# Lightweight and flexible command-line JSON processor
-brew "jq"
-# Handy way to save and run project-specific commands
-brew "just"
-# TUI for decoding and encoding JWT tokens
-brew "jwt-ui"
-# Kubernetes CLI To Manage Your Clusters In Style!
-brew "k9s"
 # Simple and fast dashboard for Kubernetes
 brew "kdash"
 # Web search and scraping for agents
 brew "ketch"
-# Run local Kubernetes cluster in Docker
-brew "kind"
 # Reverse engineering toolkit for PE, ELF, and Mach-O binaries
 brew "knife"
-# Tool to move from `docker-compose` to Kubernetes
-brew "kompose"
 # Kafka TUI client
 brew "ktea"
-# FAST Kubernetes manifests validator, with support for Custom Resources!
-brew "kubeconform"
 # Bulk port forwarding Kubernetes services for local development
 brew "kubefwd"
 # Offers a Cloud-Native Dev Environment that connects to your K8s cluster network
 brew "kubevpn"
-# Template-free customization of Kubernetes YAML manifests
-brew "kustomize"
 # Kubernetes WithOut Kubelet - Simulates thousands of Nodes and Clusters
 brew "kwok"
 # Apache Iceberg REST Catalog
@@ -160,8 +100,6 @@ brew "lfk"
 brew "libimobiledevice"
 # Terminal-native local LLM orchestrator and proxy
 brew "llamastash"
-# Find what models run on your hardware
-brew "llmfit"
 # List listening TCP and UDP ports
 brew "lsoff"
 # Fast, minimalist directory tree viewer
@@ -178,8 +116,6 @@ brew "mddog"
 brew "meow"
 # TUI for tracking home projects, maintenance schedules, appliances and quotes
 brew "micasa"
-# Simple tool to make locally trusted development certificates
-brew "mkcert"
 # Tool for smooth Git handover in mob programming sessions
 brew "mob"
 # Nice to use pager for humans
@@ -196,12 +132,8 @@ brew "nss"
 brew "nullclaw"
 # Management console for the Null ecosystem
 brew "nullhub"
-# Create, run, and share large language models (LLMs)
-brew "ollama"
 # AI-powered code review tool with deterministic pipelines and an LLM agent
 brew "open-code-review"
-# AI coding agent, built for the terminal
-brew "opencode"
 # CLI for web reconnaissance, directory discovery, and exposure assessment
 brew "opendoor"
 # Peek inside Parquet files right from your terminal
@@ -242,8 +174,6 @@ brew "sleepytoken"
 brew "sniffnet"
 # Prettier way to inspect network connections
 brew "snitch"
-# Kubernetes TUI, reimagined in Rust
-brew "sofka"
 # Human-friendly alternative to netstat for socket and port monitoring
 brew "somo"
 # Real-time connectivity monitor with network diagnostics
@@ -258,24 +188,16 @@ brew "stow"
 brew "symlinks"
 # Netcat-like tool over Tailscale's data plane, without its control plane
 brew "tailcat"
-# Very fast implementation of tldr in Rust
-brew "tealdeer"
 # Tool which checks for the support of TLS/SSL ciphers and flaws
 brew "testssl"
-# Detect terminal injection, homograph, and pipe-to-shell attacks
-brew "tirith"
 # Modern traceroute/mtr-style TUI with hop stats and ASN/geo enrichment
 brew "ttl"
-# Terminal UI OS (Terminal Multiplexer)
-brew "tuios"
 # AI-powered git commit assistant written in Go
 brew "vibecheck"
 # CLI Semantic Coding Agent
 brew "vtcode"
 # Entity-level semantic merge driver for Git using tree-sitter
 brew "weave"
-# Command-line client for WebSockets
-brew "websocat"
 # Internet file retriever
 brew "wget"
 # LAN discovery tool with a modern TUI written in Go
@@ -284,8 +206,6 @@ brew "whosthere"
 brew "wireguard-tools"
 # Network analyzer and capture tool - without graphical user interface
 brew "wireshark"
-# CLI for Git worktree management, designed for parallel AI agent workflows
-brew "worktrunk"
 # Check your $HOME for unwanted files and directories
 brew "xdg-ninja", args: ["HEAD"]
 # Modern network bandwidth testing with TUI
@@ -294,22 +214,6 @@ brew "xfr"
 brew "zero"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Governed agentic automation engine
-brew "coleam00/archon/archon"
-# TUI application for managing multiple kubectl port-forward configurations
-brew "hcavarsan/kftray/kftui"
-# Connect your local process and your cloud environment
-brew "metalbear-co/mirrord/mirrord"
-# This package contains standard utilities for interacting with MongoDB.
-brew "mongodb/brew/mongodb-database-tools"
-# AI Agent for Cloud Troubleshooting and Alert Investigation
-brew "robusta-dev/holmesgpt/holmesgpt"
-# Ookla Speedtest
-brew "teamookla/speedtest/speedtest"
-# WAsmcloud SHell - a comprehensive command-line tool for wasmCloud development
-brew "wasmcloud/wasmcloud/wash"
-# Privacy-first semantic code search CLI
-brew "yoanbernabeu/tap/grepai"
 # Reverse-engineering and app rebuilding tool
 cask "craft-anything"
 # Sans serif typeface by Astigmatic
@@ -485,12 +389,6 @@ brew "clippy"
 brew "devcockpit"
 # Select default apps for documents and URL schemes on macOS
 brew "duti"
-# Mac App Store command-line interface
-brew "mas"
-# Deep clean and optimize your Mac
-brew "mole"
-# Generate your Xcode project from a spec file and your folder structure
-brew "xcodegen"
 # Keep your computer awake while AI coding agents are working
 cask "adrafinil"
 # Secure, peer-to-peer file transfer app

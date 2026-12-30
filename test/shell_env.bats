@@ -127,7 +127,7 @@ path_from() {
   [ "${status}" -eq 0 ] || skip "Homebrew is not installed"
   run_shell zsh -c 'brew bundle list --all --file="$HOME/.config/homebrew/Brewfile"'
   [ "${status}" -eq 0 ]
-  output_has jq
+  output_has nmap
   output_has Pages
 }
 

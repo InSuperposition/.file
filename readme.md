@@ -91,8 +91,10 @@ its settings in `~/.config/zed` but its data in `~/Library`. To list the files i
 [`.config/homebrew/Brewfile`](.config/homebrew/Brewfile) lists the packages,
 apps and VS Code extensions.
 
-mise installs command-line tools where it can. Use Homebrew for apps, and for
-tools that mise does not have.
+mise comes first: before you add a command-line tool here, look for it with
+`mise registry <name>`. Use Homebrew only for apps, and for tools that mise does
+not have. Two tools are exceptions: `coreutils`, because mise has a different
+program under that name, and `git`.
 
 ```sh
 # Install what is missing, without upgrades
@@ -102,7 +104,7 @@ brew bundle install --no-upgrade
 brew bundle check --verbose --no-upgrade
 
 # Add a package: install it, then record it
-brew install jq && brew bundle add jq
+brew install nmap && brew bundle add nmap
 brew install --cask orbstack && brew bundle add --cask orbstack
 
 # Add an App Store app: find its id, then add `mas "Name", id: 123`
