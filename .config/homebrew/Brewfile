@@ -1,13 +1,9 @@
-tap "babashka/brew", trusted: true
 tap "coleam00/archon", trusted: true
 tap "hcavarsan/kftray", trusted: true
-tap "jundot/omlx", "https://github.com/jundot/omlx", trusted: true
 tap "metalbear-co/mirrord", trusted: true
 tap "mongodb/brew", trusted: true
 tap "robusta-dev/holmesgpt", trusted: true
 tap "teamookla/speedtest", trusted: true
-tap "terraform-linters/tap", trusted: { casks: ["tflint"] }
-tap "tldev/tap", trusted: true
 tap "wasmcloud/wasmcloud", trusted: true
 tap "yoanbernabeu/tap", trusted: true
 # Terminal monitor for AI coding agent sessions
@@ -16,12 +12,8 @@ brew "abtop"
 brew "adrs"
 # GPU monitoring tool for NVIDIA/Jetson/Apple Silicon/Tenstorrent
 brew "all-smi"
-# Apple Intelligence from the command-line, with OpenAi-compatible API server
-brew "apfel"
 # Build OCI images from APK packages directly without Dockerfile
 brew "apko"
-# App Store Connect CLI to manage apps, versions, and screenshots
-brew "asccli"
 # Sync server for atuin - Improved shell history for zsh, bash, fish and nushell
 brew "atuin-server"
 # Markdown‑native Task Manager & Kanban visualizer for any Git repository
@@ -40,8 +32,6 @@ brew "bttf"
 brew "bunster"
 # Powerful, enterprise-ready, open source web server with automatic HTTPS
 brew "caddy"
-# Copy files from your terminal that actually paste into GUI apps
-brew "clippy"
 # Home for the Cluster Management API work, a subproject of sig-cluster-lifecycle
 brew "clusterctl"
 # GNU File, Shell, and Text utilities
@@ -50,14 +40,10 @@ brew "coreutils"
 brew "crane"
 # Validate and define text-based and dynamic configuration
 brew "cue"
-# Get a file from an HTTP, HTTPS or FTP server
-brew "curl"
 # List system USB buses and devices
 brew "cyme"
 # Tool for visualizing dependencies between files and enforcing dependency rules
 brew "dep-tree"
-# TUI system monitor for Apple Silicon
-brew "devcockpit"
 # Cross-platform disk diagnostics TUI
 brew "diskwatch"
 # Tool for exploring each layer in a docker image
@@ -74,8 +60,6 @@ brew "drydock"
 brew "dskditto"
 # More intuitive version of du in rust
 brew "dust"
-# Select default apps for documents and URL schemes on macOS
-brew "duti"
 # Persistent memory system for AI coding agents
 brew "engram"
 # Free, open-source local AWS cloud emulator for integration testing
@@ -92,8 +76,6 @@ brew "garage"
 brew "sqlite"
 # GNU debugger
 brew "gdb"
-# GitHub command-line tool
-brew "gh"
 # Distributed revision control system
 brew "git"
 # Quickly rewrite git repository history
@@ -184,8 +166,6 @@ brew "llmfit"
 brew "lsoff"
 # Fast, minimalist directory tree viewer
 brew "lstr"
-# Mac App Store command-line interface
-brew "mas"
 # Terminal image, video, directory, and Markdown viewer
 brew "mcat"
 # Publisher CLI tool for the Official Model Context Protocol (MCP) Registry
@@ -202,8 +182,6 @@ brew "micasa"
 brew "mkcert"
 # Tool for smooth Git handover in mob programming sessions
 brew "mob"
-# Deep clean and optimize your Mac
-brew "mole"
 # Nice to use pager for humans
 brew "moor"
 # Network scanner with features like WiFi scanning, packetdump and more
@@ -222,8 +200,6 @@ brew "nullhub"
 brew "ollama"
 # AI-powered code review tool with deterministic pipelines and an LLM agent
 brew "open-code-review"
-# Search tool like grep and The Silver Searcher
-brew "ripgrep"
 # AI coding agent, built for the terminal
 brew "opencode"
 # CLI for web reconnaissance, directory discovery, and exposure assessment
@@ -310,8 +286,6 @@ brew "wireguard-tools"
 brew "wireshark"
 # CLI for Git worktree management, designed for parallel AI agent workflows
 brew "worktrunk"
-# Generate your Xcode project from a spec file and your folder structure
-brew "xcodegen"
 # Check your $HOME for unwanted files and directories
 brew "xdg-ninja", args: ["HEAD"]
 # Modern network bandwidth testing with TUI
@@ -320,8 +294,6 @@ brew "xfr"
 brew "zero"
 # UNIX shell (command interpreter)
 brew "zsh"
-# Blazingly fast Zsh syntax highlighter
-brew "zsh-patina"
 # Governed agentic automation engine
 brew "coleam00/archon/archon"
 # TUI application for managing multiple kubectl port-forward configurations
@@ -338,38 +310,8 @@ brew "teamookla/speedtest/speedtest"
 brew "wasmcloud/wasmcloud/wash"
 # Privacy-first semantic code search CLI
 brew "yoanbernabeu/tap/grepai"
-# Keep your computer awake while AI coding agents are working
-cask "adrafinil"
-# Secure, peer-to-peer file transfer app
-cask "altersend"
-# Keyboard-driven screen annotation tool
-cask "annotate"
-# Subtitle generator for audio and video files
-cask "auto-subs"
-# Screen recorder
-cask "bettercapture"
-# Replacement for the built-in Cmd+Tab app switcher
-cask "bettercmdtab"
-# Open-source agentic browser
-cask "browseros"
-# Native GUI for Homebrew casks
-cask "caskhub"
-# Anthropic's official Claude AI desktop app
-cask "claude"
-# MCP client and inspector
-cask "context"
-# Chromium-based web browser
-cask "cra"
 # Reverse-engineering and app rebuilding tool
 cask "craft-anything"
-# Collection of developer utilities
-cask "devtools"
-# Frontend for browsing and launching games from your multi-platform collection
-cask "es-de"
-# Per-application volume mixer, equalizer, and audio router
-cask "finetune"
-# Web browser
-cask "firefox"
 # Sans serif typeface by Astigmatic
 cask "font-aclonica"
 # Fira Code patched with Nerd Fonts developer icons
@@ -380,128 +322,12 @@ cask "font-fira-mono-nerd-font"
 cask "font-hasklug-nerd-font"
 # Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
-# Rule-based file automation
-cask "forel"
-# Kubernetes IDE
-cask "freelens"
-# System monitor tool
-cask "ftop"
-# Terminal emulator that uses platform-native UI and GPU acceleration
-cask "ghostty"
-# Git GUI
-cask "gitcomet"
-# Web browser
-cask "google-chrome"
-# AI teammates that work across your apps and tools
-cask "grok-bot"
 # Extensible coding agent for the terminal
 cask "grok-build"
-# Speech to text application
-cask "handy"
-# Homebrew's official GUI
-cask "homebrew-app"
-# Free and open-source media player
-cask "iina"
-# Remote desktop app
-cask "jump-desktop-connect"
-# Open-source keystroke visualiser
-cask "keycastr"
-# Electronics design automation suite
-cask "kicad"
-# Container runtime that runs Docker images in a Linux VM
-cask "kiri"
-# Tiling window manager
-cask "kiwidesk"
-# Tool to show what is persistently installed on the computer
-cask "knockknock"
-# Free and open-source media player
-cask "kodi"
-# Privacy-first, open-source platform for knowledge sharing and management
-cask "logseq"
-# Archive manager
-cask "macpacker"
-# Screenshot and screen recording tool
-cask "macshot"
-# Tool to create bootable USB installers
-cask "macusb"
-# Disk cleaner and storage analyser
-cask "mangodisk"
-# Middle-click and middle-drag via three-finger trackpad gestures
-cask "middledrag"
-# Menubar app to easily manage external drives
-cask "mountmate"
-# Read-only disk space visualiser
-cask "neodisk"
-# Network diagnostics tool
-cask "network-weather"
-# VPN client for secure internet access and private browsing
-cask "nordvpn"
-# Cloud gaming platform
-cask "nvidia-geforce-now"
-# Utility for launching applications and containers on remote Linux systems
-cask "nvidia-sync"
-# Replacement for Docker Desktop
-cask "orbstack"
-# Create live window previews for any application
-cask "overview"
-# Home media server
-cask "plex-media-server"
-# Browse, manage, inspect containers and images
-cask "podman-desktop"
-# Easy to use Disk Cleanup Tools
-cask "prettyclean"
 # Desktop app for inspecting React JS and React Native projects
 cask "reactotron"
-# Move and resize windows using keyboard shortcuts or snap areas
-cask "rectangle"
-# Menu bar app for building LLM prompts from files, clipboard and voice notes
-cask "relay"
-# Terminal multiplexer with persistent sessions
-cask "rex-app@snapshot"
-# Open source virtual/remote desktop application
-cask "rustdesk"
-# System monitor for Apple Silicon with ANE, Media Engine and bandwidth tracking
-cask "siliconscope"
-# Manage, sync, and organise AI agent skills across coding tools
-cask "skills-manager"
-# Video game console emulator
-cask "snes9x"
-# Scientific calculator
-cask "speedcrunch"
-# Dictation and transcription app with AI-powered editing
-cask "spokenly"
-# Video game digital distribution service
-cask "steam"
-# Native database client for many database types
-cask "tablepro"
-# Database client for PostgreSQL, MySQL, SQLite, BigQuery and data files
-cask "tabletist"
-# Mesh VPN based on WireGuard
-cask "tailscale-app"
-# Visual workspace for editable LLM context graphs
-cask "thoughtdag"
 # Desktop application for Unsloth Studio
 cask "unsloth"
-# Open-source code editor
-cask "visual-studio-code"
-# Multimedia player
-cask "vlc"
-# Menu bar toolkit with keep-awake, system monitor and volume mixer
-cask "vorssaint"
-# Menu bar app for USB-C cable diagnostics
-cask "whatcable"
-# Network protocol analyzer
-cask "wireshark-app"
-# On-device voice dictation
-cask "yap-app"
-# Multiplayer code editor
-cask "zed"
-mas "Keynote", id: 409183694
-mas "Microsoft Excel", id: 462058435
-mas "Numbers", id: 409203825
-mas "Pages", id: 409201541
-mas "Screens 5", id: 1663047912
-mas "wBlock", id: 6746388723
 vscode "adpyke.codesnap"
 vscode "ahebrank.yaml2json"
 vscode "ahmadalli.vscode-nginx-conf"
@@ -649,17 +475,165 @@ vscode "wix.vscode-import-cost"
 vscode "xabikos.reactsnippets"
 vscode "yoavbls.pretty-ts-errors"
 vscode "ziglang.vscode-zig"
-go "cmd/go"
-go "cmd/gofmt"
-cargo "cargo-audit"
-cargo "cargo-binutils"
-cargo "cargo-cache"
-cargo "cargo-insta"
-cargo "cargo-llvm-cov"
-cargo "cargo-nextest"
-cargo "cargo-outdated"
-cargo "cargo-run-script"
-cargo "cargo-sweep"
-cargo "cargo-watch"
-cargo "grcov"
-cargo "krokiet"
+# Apple Intelligence from the command-line, with OpenAi-compatible API server
+brew "apfel"
+# App Store Connect CLI to manage apps, versions, and screenshots
+brew "asccli"
+# Copy files from your terminal that actually paste into GUI apps
+brew "clippy"
+# TUI system monitor for Apple Silicon
+brew "devcockpit"
+# Select default apps for documents and URL schemes on macOS
+brew "duti"
+# Mac App Store command-line interface
+brew "mas"
+# Deep clean and optimize your Mac
+brew "mole"
+# Generate your Xcode project from a spec file and your folder structure
+brew "xcodegen"
+# Keep your computer awake while AI coding agents are working
+cask "adrafinil"
+# Secure, peer-to-peer file transfer app
+cask "altersend"
+# Keyboard-driven screen annotation tool
+cask "annotate"
+# Subtitle generator for audio and video files
+cask "auto-subs"
+# Screen recorder
+cask "bettercapture"
+# Replacement for the built-in Cmd+Tab app switcher
+cask "bettercmdtab"
+# Open-source agentic browser
+cask "browseros"
+# Native GUI for Homebrew casks
+cask "caskhub"
+# Anthropic's official Claude AI desktop app
+cask "claude"
+# MCP client and inspector
+cask "context"
+# Chromium-based web browser
+cask "cra"
+# Collection of developer utilities
+cask "devtools"
+# Frontend for browsing and launching games from your multi-platform collection
+cask "es-de"
+# Per-application volume mixer, equalizer, and audio router
+cask "finetune"
+# Web browser
+cask "firefox"
+# Rule-based file automation
+cask "forel"
+# Kubernetes IDE
+cask "freelens"
+# System monitor tool
+cask "ftop"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Git GUI
+cask "gitcomet"
+# Web browser
+cask "google-chrome"
+# AI teammates that work across your apps and tools
+cask "grok-bot"
+# Speech to text application
+cask "handy"
+# Homebrew's official GUI
+cask "homebrew-app"
+# Free and open-source media player
+cask "iina"
+# Remote desktop app
+cask "jump-desktop-connect"
+# Open-source keystroke visualiser
+cask "keycastr"
+# Electronics design automation suite
+cask "kicad"
+# Container runtime that runs Docker images in a Linux VM
+cask "kiri"
+# Tiling window manager
+cask "kiwidesk"
+# Tool to show what is persistently installed on the computer
+cask "knockknock"
+# Free and open-source media player
+cask "kodi"
+# Privacy-first, open-source platform for knowledge sharing and management
+cask "logseq"
+# Archive manager
+cask "macpacker"
+# Screenshot and screen recording tool
+cask "macshot"
+# Tool to create bootable USB installers
+cask "macusb"
+# Disk cleaner and storage analyser
+cask "mangodisk"
+# Middle-click and middle-drag via three-finger trackpad gestures
+cask "middledrag"
+# Menubar app to easily manage external drives
+cask "mountmate"
+# Read-only disk space visualiser
+cask "neodisk"
+# Network diagnostics tool
+cask "network-weather"
+# VPN client for secure internet access and private browsing
+cask "nordvpn"
+# Cloud gaming platform
+cask "nvidia-geforce-now"
+# Utility for launching applications and containers on remote Linux systems
+cask "nvidia-sync"
+# Replacement for Docker Desktop
+cask "orbstack"
+# Create live window previews for any application
+cask "overview"
+# Home media server
+cask "plex-media-server"
+# Browse, manage, inspect containers and images
+cask "podman-desktop"
+# Easy to use Disk Cleanup Tools
+cask "prettyclean"
+# Move and resize windows using keyboard shortcuts or snap areas
+cask "rectangle"
+# Menu bar app for building LLM prompts from files, clipboard and voice notes
+cask "relay"
+# Terminal multiplexer with persistent sessions
+cask "rex-app@snapshot"
+# Open source virtual/remote desktop application
+cask "rustdesk"
+# System monitor for Apple Silicon with ANE, Media Engine and bandwidth tracking
+cask "siliconscope"
+# Manage, sync, and organise AI agent skills across coding tools
+cask "skills-manager"
+# Video game console emulator
+cask "snes9x"
+# Scientific calculator
+cask "speedcrunch"
+# Dictation and transcription app with AI-powered editing
+cask "spokenly"
+# Video game digital distribution service
+cask "steam"
+# Native database client for many database types
+cask "tablepro"
+# Database client for PostgreSQL, MySQL, SQLite, BigQuery and data files
+cask "tabletist"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
+# Visual workspace for editable LLM context graphs
+cask "thoughtdag"
+# Open-source code editor
+cask "visual-studio-code"
+# Multimedia player
+cask "vlc"
+# Menu bar toolkit with keep-awake, system monitor and volume mixer
+cask "vorssaint"
+# Menu bar app for USB-C cable diagnostics
+cask "whatcable"
+# Network protocol analyzer
+cask "wireshark-app"
+# On-device voice dictation
+cask "yap-app"
+# Multiplayer code editor
+cask "zed"
+mas "Keynote", id: 409183694
+mas "Microsoft Excel", id: 462058435
+mas "Numbers", id: 409203825
+mas "Pages", id: 409201541
+mas "Screens 5", id: 1663047912
+mas "wBlock", id: 6746388723

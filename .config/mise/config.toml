@@ -1,12 +1,12 @@
 [env]
 # keep-sorted start
-CARGO_HOME = "{{ xdg_config_home }}/cargo"
+CARGO_HOME = "{{ xdg_data_home }}/cargo"
 EDITOR = { default = "hx" }
 GNUPGHOME = "{{ xdg_config_home }}/gnupg"
 HOMEBREW_BUNDLE_FILE = "{{ xdg_config_home }}/homebrew/Brewfile"
 HOMEBREW_BUNDLE_FILE_GLOBAL = "{{ xdg_config_home }}/homebrew/Brewfile"
 KAGGLE_CONFIG_DIR = "{{ xdg_config_home }}/kaggle"
-RUSTUP_HOME = "{{ xdg_config_home }}/rustup"
+RUSTUP_HOME = "{{ xdg_data_home }}/rustup"
 STARSHIP_CONFIG = "{{ xdg_config_home }}/starship/config.toml"
 ZIG_LOCAL_CACHE_DIR = "{{ xdg_cache_home }}/zig"
 # keep-sorted end
@@ -16,12 +16,22 @@ age = "latest"
 agent-browser = "latest"
 apm = "latest"
 "aqua:matthart1983/netwatch" = "latest"
-atuin = { version = "latest", os = ["linux", "macos/arm64"] }
+atuin = "latest"
 aws-cli = "latest"
 bat = "latest"
-"cargo:atuin" = { version = "latest", os = ["macos/x64"] }
+"cargo:cargo-binutils" = "latest"
+"cargo:cargo-cache" = "latest"
+"cargo:cargo-llvm-cov" = "latest"
+"cargo:cargo-outdated" = "latest"
+"cargo:cargo-run-script" = "latest"
+"cargo:cargo-sweep" = "latest"
+"cargo:cargo-watch" = "latest"
+"cargo:grcov" = "latest"
+"cargo:krokiet" = "latest"
 "cargo:zsh-patina" = "latest"
-cheat = "latest"
+cargo-audit = "latest"
+cargo-insta = "latest"
+cargo-nextest = "latest"
 claude = "latest"
 eksctl = "latest"
 eza = "latest"
@@ -36,11 +46,11 @@ node = "lts"
 opentofu = "latest"
 ripgrep = "latest"
 rumdl = "latest"
-rust = "stable"
+rust = { version = "stable", components = "llvm-tools" }
 sops = "latest"
 starship = "latest"
 superfile = "latest"
 uv = "latest"
 
 [settings]
-self_update.auto = true
+idiomatic_version_file_enable_tools = ["rust"]
