@@ -327,16 +327,6 @@ url = "https://github.com/sigstore/gitsign/releases/download/v0.18.0/gitsign_0.1
 url_api = "https://api.github.com/repos/sigstore/gitsign/releases/assets/660314816"
 provenance = "cosign"
 
-[[tools.gitu]]
-version = "0.44.0"
-backend = "aqua:altsem/gitu"
-specifiers = ["latest"]
-
-[tools.gitu."platforms.macos-arm64"]
-checksum = "sha256:34bd3845beab9f2471a224c27493b2bdf98c7ce3ef7afa3e54b8fcbd230fd593"
-url = "https://github.com/altsem/gitu/releases/download/v0.44.0/gitu-v0.44.0-aarch64-apple-darwin.zip"
-url_api = "https://api.github.com/repos/altsem/gitu/releases/assets/685761013"
-
 [[tools.grpcurl]]
 version = "1.9.4"
 backend = "aqua:fullstorydev/grpcurl"
