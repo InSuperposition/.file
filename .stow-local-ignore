@@ -10,3 +10,8 @@ readme.md
 ^/[^/]*\.sh$
 /.clj-kondo
 /.lsp
+/.github
+/hk.pkl
+/mise.lock
+/mise.toml
+/test

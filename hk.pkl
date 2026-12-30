@@ -1,0 +1,58 @@
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+// Two optional checks stay off: they ask for [[ ]] instead of [ ]. A failed
+// [[ ]] in the middle of a test does not fail the test in macOS's bash 3.2.
+local shellcheck_optional = new Listing<String> {
+  // keep-sorted start
+  "add-default-case"
+  "avoid-negated-conditions"
+  "avoid-nullary-conditions"
+  "check-extra-masked-returns"
+  "check-set-e-suppressed"
+  "check-unassigned-uppercase"
+  "deprecate-which"
+  "quote-safe-variables"
+  "require-variable-braces"
+  "useless-use-of-cat"
+  // keep-sorted end
+}.toList().join(",")
+
+local checks = new Mapping<String, Step> {
+  // keep-sorted start block=yes
+  ["actionlint"] = Builtins.actionlint
+  ["bats"] {
+    glob = List("**/*.bash", "**/*.bats", "**/*.sh", "**/*.zsh", "**/.bash*", "**/.z*", ".config/git/config", ".config/homebrew/Brewfile", ".config/mise/config.toml")
+    check = "bats test"
+  }
+  ["betterleaks"] = Builtins.betterleaks
+  ["keep-sorted"] = Builtins.keep_sorted
+  ["shellcheck-bash"] {
+    glob = List("**/*.bash", "**/*.bats", "**/.bash*")
+    check = "shellcheck --external-sources --enable=\(shellcheck_optional) {{files}}"
+  }
+  // bash and zsh both load these files, so only plain sh is allowed.
+  ["shellcheck-sh"] {
+    glob = "**/*.sh"
+    check = "shellcheck --shell=sh --external-sources --enable=\(shellcheck_optional) {{files}}"
+  }
+  // shellcheck does not support zsh.
+  ["zsh-syntax"] {
+    glob = List("**/*.zsh", "**/.zsh*", "**/.zprofile")
+    check = "printf '%s\\0' {{files}} | xargs -0 -n 1 zsh -n"
+  }
+  // keep-sorted end
+}
+
+hooks {
+  ["check"] {
+    steps = checks
+  }
+  // This checkout is linked into $HOME, so stashing or fixing files during a
+  // commit would change the settings of running shells.
+  ["pre-commit"] {
+    fix = false
+    stash = "none"
+    steps = checks
+  }
+}

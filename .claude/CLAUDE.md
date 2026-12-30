@@ -111,10 +111,15 @@ For every secret and every long-lived process the plan introduces or touches, tr
   present it as an option with tradeoffs; the user decides whether it enters
   the stack.
 - **Otherwise extract:** put the code in its own correctly-named file
-  (`verb-noun.sh`), `#!/usr/bin/env bash` + `set -euo pipefail`, shared helpers
-  in a `lib.sh`; the config file *references* it (`command:` / `entrypoint:` /
+  (`verb-noun.bash`), `#!/usr/bin/env bash` + `set -euo pipefail`, shared helpers
+  in a `lib.bash`; the config file *references* it (`command:` / `entrypoint:` /
   `script: ./path`). Wire it into `shellcheck` and a test (`bats` for shell).
   One job per file — functional, composable, isolated, testable.
+- **The extension names the shell that can load the file**, so nobody has to
+  open it to find out: `.sh` is plain POSIX `sh`, and bash and zsh can both load
+  it; `.bash` needs bash; `.zsh` needs zsh. Prefer `.sh` for anything that more
+  than one shell loads. Startup files such as `.zshrc` keep the names that the
+  shell looks for.
 
 ### Docstrings and Comments
 

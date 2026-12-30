@@ -1,0 +1,26 @@
+# Tools and tasks for working on this repository. Not linked into $HOME.
+# Tools for every directory belong in .config/mise/config.toml.
+
+[bootstrap.packages]
+# keep-sorted start
+git = "latest"
+stow = "latest"
+# keep-sorted end
+
+[tasks.bootstrap]
+description = "Link dotfiles into $HOME and install the Git hook"
+run = ["mkdir -p ~/.config", "stow .", "hk install --mise"]
+
+[tasks.check]
+description = "Run every check on every file"
+run = "hk check --all"
+
+[tools]
+# keep-sorted start
+"aqua:google/keep-sorted" = "latest"
+actionlint = "latest"
+bats = "latest"
+betterleaks = "latest"
+hk = "latest"
+shellcheck = "latest"
+# keep-sorted end
