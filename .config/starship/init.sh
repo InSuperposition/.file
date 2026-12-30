@@ -1,4 +1,5 @@
 #!/bin/sh
-export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship/config.toml"
 
-eval "$(starship init zsh)"
+if command -v starship >/dev/null; then
+    eval "$(starship init "${shell_name:?}" || true)"
+fi

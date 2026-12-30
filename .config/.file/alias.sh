@@ -1,7 +1,7 @@
 #!/bin/sh
 
-# ls with color output
-alias ls='ls --color=always'
+# ls with color output in a terminal
+alias ls='ls --color=auto'
 
 # List directory contents in long format with human-readable file sizes
 alias ll='eza -lh'
@@ -23,11 +23,10 @@ alias f='find . -name'
 alias grep='grep --color=auto'
 
 # Show current IP address
-alias myip6='curl ifconfig.me; echo'
+alias myip6='curl -6 ifconfig.me; echo'
 
 # Extract various types of compressed files
 alias untar='tar -xvf'
-alias unzip='unzip'
 alias untgz='tar -xvzf'
 alias untbz2='tar -xvjf'
 alias unrar='unrar e'
